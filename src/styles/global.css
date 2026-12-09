@@ -287,6 +287,55 @@ textarea {
   pointer-events: auto;
 }
 
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  background: #141110;
+  color: #f4efe6;
+  transition: opacity 260ms ease;
+}
+
+.splash-screen__video {
+  display: block;
+  width: min(68vw, 420px);
+  max-height: 48vh;
+  object-fit: contain;
+  border: 2px solid rgba(244, 239, 230, 0.35);
+  box-shadow: 7px 7px 0 #d8232a;
+}
+
+.splash-screen__mark {
+  color: #e5be6d;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 8rem);
+}
+
+.splash-screen__label,
+.splash-screen__skip {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+.splash-screen__skip {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(244, 239, 230, 0.55);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.splash-screen__skip:hover {
+  border-color: #d8232a;
+  color: #e5be6d;
+}
+
 .contact-channels {
   display: flex;
   flex-direction: column;

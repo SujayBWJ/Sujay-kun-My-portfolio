@@ -39,23 +39,9 @@ export const AboutSection: React.FC = () => {
           lineHeight: 1.54,
         }}
       >
-        {PROFILE.aboutParagraphs.map((paragraph, idx) => (
-          <p key={idx} style={{ margin: 0 }}>
-            {paragraph}
-          </p>
-        ))}
-        <div
-          className="tech-meta"
-          style={{
-            padding: '0.45rem 0.65rem',
-            backgroundColor: '#FAF7F0',
-            borderLeft: '3px solid #D8232A',
-            fontSize: '0.67rem',
-            color: '#141110',
-          }}
-        >
-          {PROFILE.education}
-        </div>
+        <p style={{ margin: 0 }}>
+          CSBS undergraduate focused on backend systems, full-stack delivery, and product-minded engineering.
+        </p>
       </div>
 
       {/* What I enjoy building */}
@@ -78,7 +64,7 @@ export const AboutSection: React.FC = () => {
             gap: '0.4rem',
           }}
         >
-          {PROFILE.enjoyBuilding.map((item) => (
+          {PROFILE.enjoyBuilding.slice(0, 3).map((item) => (
             <li
               key={item}
               style={{

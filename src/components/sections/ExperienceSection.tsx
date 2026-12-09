@@ -115,11 +115,13 @@ export const ExperienceSection: React.FC = () => {
                   strokeWidth="4"
                   strokeLinecap="square"
                 />
-                <g ref={markerRef} transform="translate(40, 16)">
-                  <rect x="-12" y="-12" width="24" height="24" fill="#FAF7F0" stroke="#141110" strokeWidth="2.2" />
-                  <ellipse cx="0" cy="1" rx="8.5" ry="3.2" fill="#E5BE6D" />
-                  <path d="M-4.5 0 Q0 -6.5 4.5 0 Z" fill="#E5BE6D" />
-                  <rect x="-4.5" y="-1.4" width="9" height="1.8" fill="#D8232A" />
+                <g ref={markerRef} transform="translate(40, 16)" aria-label="Straw hat journey marker">
+                  <ellipse cx="0" cy="3" rx="18" ry="5.5" fill="#E5BE6D" stroke="#141110" strokeWidth="1.8" />
+                  <path d="M-10 1 C-9 -12, 9 -12, 10 1 Z" fill="#F0C96F" stroke="#141110" strokeWidth="1.8" />
+                  <path d="M-9 -1.5 Q0 1.5 9 -1.5" fill="none" stroke="#B8843B" strokeWidth="1" />
+                  <path d="M-8 -5 Q0 -1.5 8 -5" fill="none" stroke="#B8843B" strokeWidth="1" />
+                  <rect x="-10" y="-1.5" width="20" height="4" fill="#D8232A" stroke="#141110" strokeWidth="1.2" />
+                  <path d="M-2 7 L0 10 L2 7" fill="#D8232A" stroke="#141110" strokeWidth="1" />
                 </g>
               </svg>
             </div>

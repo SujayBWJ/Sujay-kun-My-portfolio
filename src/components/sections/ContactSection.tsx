@@ -211,8 +211,7 @@ export const ContactSection: React.FC = () => {
                     color: 'rgba(244, 239, 230, 0.8)',
                   }}
                 >
-                  {PROFILE.tagline}. Always happy to chat about backend engineering, developer
-                  infrastructure, or interesting software projects.
+                  {PROFILE.tagline}. Open to backend, infrastructure, and product work.
                 </p>
               </div>
 
@@ -225,6 +224,8 @@ export const ContactSection: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    minWidth: 0,
+                    maxWidth: '100%',
                     padding: '0.85rem 1rem',
                     border: '2px solid rgba(244, 239, 230, 0.3)',
                     color: '#F4EFE6',
@@ -232,8 +233,8 @@ export const ContactSection: React.FC = () => {
                     boxShadow: '3px 3px 0px #D8232A',
                   }}
                 >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.92rem' }}>
-                    <Github size={16} />
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', minWidth: 0, fontSize: '0.92rem' }}>
+                    <Github size={16} style={{ flexShrink: 0 }} />
                     GitHub
                   </span>
                   <ArrowUpRight size={15} color="#E09C34" />
@@ -247,6 +248,8 @@ export const ContactSection: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    minWidth: 0,
+                    maxWidth: '100%',
                     padding: '0.85rem 1rem',
                     border: '2px solid rgba(244, 239, 230, 0.3)',
                     color: '#F4EFE6',
@@ -254,8 +257,8 @@ export const ContactSection: React.FC = () => {
                     boxShadow: '3px 3px 0px #D8232A',
                   }}
                 >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.92rem' }}>
-                    <Linkedin size={16} />
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', minWidth: 0, fontSize: '0.92rem' }}>
+                    <Linkedin size={16} style={{ flexShrink: 0 }} />
                     LinkedIn
                   </span>
                   <ArrowUpRight size={15} color="#E09C34" />
@@ -267,6 +270,8 @@ export const ContactSection: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    minWidth: 0,
+                    maxWidth: '100%',
                     padding: '0.85rem 1rem',
                     border: '2px solid rgba(244, 239, 230, 0.3)',
                     color: '#F4EFE6',
@@ -274,11 +279,11 @@ export const ContactSection: React.FC = () => {
                     boxShadow: '3px 3px 0px #D8232A',
                   }}
                 >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.92rem' }}>
-                    <Mail size={16} />
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', minWidth: 0, overflowWrap: 'anywhere', fontSize: '0.92rem' }}>
+                    <Mail size={16} style={{ flexShrink: 0 }} />
                     {PROFILE.contactEmail}
                   </span>
-                  <ArrowUpRight size={15} color="#E09C34" />
+                  <ArrowUpRight size={15} color="#E09C34" style={{ flexShrink: 0, marginLeft: '0.5rem' }} />
                 </a>
               </div>
             </div>

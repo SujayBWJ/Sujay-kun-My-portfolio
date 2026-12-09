@@ -1,4 +1,5 @@
 import React, { Component, Suspense, lazy, type ReactNode } from 'react';
+import { SplashScreen } from './components/ui/SplashScreen';
 import { useEnvironmentListeners } from './hooks/useViewport';
 import { useLenisScrollTrigger } from './hooks/useLenisScrollTrigger';
 import { ScrollProgressBar } from './components/ui/ScrollProgressBar';
@@ -50,6 +51,7 @@ export const App: React.FC = () => {
 
   return (
     <>
+      <SplashScreen />
       <CanvasErrorBoundary>
         <Suspense
           fallback={

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Straw hat">
+  <rect width="64" height="64" fill="#141110"/>
+  <ellipse cx="32" cy="43" rx="27" ry="8" fill="#e5be6d" stroke="#f4efe6" stroke-width="2"/>
+  <path d="M17 41c1-17 9-25 15-25s14 8 15 25z" fill="#f0c96f" stroke="#f4efe6" stroke-width="2"/>
+  <path d="M18 34c9 4 19 4 28 0v7H18z" fill="#d8232a" stroke="#141110" stroke-width="2"/>
+  <path d="M23 24c5 4 13 4 18 0M21 29c7 4 15 4 22 0" fill="none" stroke="#b8843b" stroke-width="1.5"/>
+</svg>

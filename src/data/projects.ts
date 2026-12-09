@@ -14,74 +14,59 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     number: '01',
-    title: 'Threshold — x402 AI API Marketplace',
+    title: 'ANVAY',
     description:
-      'Agent-oriented capability gateway and programmatic USDC micropayment marketplace running on Algorand TestNet.',
+      'Campus platform for previous-year questions, project-report checks, and guide feedback tracking.',
     problem:
-      'Autonomous agents lack a standard way to discover paid API capabilities, negotiate price terms, and settle per-request execution without manual keys.',
+      'Students repeat report-formatting mistakes while guides need a clear view of revision readiness.',
     contribution:
-      'Built the Hono TypeScript gateway, x402 payment middleware, catalog discovery endpoints, and live SSE incident-resolution workspace.',
+      'FastAPI and React/TypeScript product structure with Alembic-backed data models and an offline mock adapter.',
     highlight:
-      'HTTP 402 payment challenge → @x402/avm USDC TestNet settlement → Gemini diff patch generation & temporary sandbox test verification.',
-    technologies: ['TypeScript', 'Hono', 'x402', 'Algorand TestNet', 'Gemini API'],
+      'Non-destructive DOCX validation against versioned department rules, producing fixed revisions without touching originals.',
+    technologies: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLite'],
+    githubUrl: 'https://github.com/SujayBWJ/Anvay',
+  },
+  {
+    number: '02',
+    title: 'THRESHOLD',
+    description:
+      'Agent-oriented API marketplace with programmatic USDC micropayments on Algorand TestNet.',
+    problem:
+      'Agents need a standard way to discover paid capabilities and settle per-request execution.',
+    contribution:
+      'Hono gateway, x402 middleware, catalog endpoints, and an SSE incident-resolution workspace.',
+    highlight:
+      'HTTP 402 challenge → @x402/avm USDC TestNet settlement → Gemini patch generation and sandbox verification.',
+    technologies: ['TypeScript', 'Hono', 'x402', 'Algorand', 'Gemini API'],
     githubUrl: 'https://github.com/SujayBWJ/Threshold',
     liveUrl: 'https://threshold-rxh4.onrender.com/',
   },
   {
-    number: '02',
-    title: 'Anvay — Campus Study & Report Platform',
-    description:
-      'Unified campus platform for previous-year question papers, DOCX project-report rule checking, and guide feedback tracking.',
-    problem:
-      'Students repeat identical report-formatting mistakes while guides lack structured visibility into revision readiness and resolved comments.',
-    contribution:
-      'Architected the product specs, FastAPI + Alembic backend structure, and React/TypeScript frontend with deterministic offline mock adapter.',
-    highlight:
-      'Non-destructive DOCX validation against versioned department rules (R01–R10) that outputs separate fixed revisions without touching originals.',
-    technologies: ['Python', 'FastAPI', 'TypeScript', 'React', 'SQLite'],
-    githubUrl: 'https://github.com/SujayBWJ/Anvay',
-  },
-  {
     number: '03',
-    title: 'DSC-NTC — Explainable Traffic Classifier',
+    title: 'PRAHARI',
     description:
-      'Official PyTorch implementation evaluating lightweight Depth-wise Separable Convolution CNNs for network traffic under dataset shift.',
+      'Python backend repository for the Prahari project, currently maintained as a fork of the upstream implementation.',
     problem:
-      'Encrypted traffic breaks port/DPI inspection, while heavy deep models fail on edge devices or lose accuracy when traffic distributions shift.',
+      'The repository currently exposes the backend code as its primary implementation surface.',
     contribution:
-      'Implemented the DSC-CNN & baseline CNN pipelines, cross-dataset preprocessing, FLOPs/CPU latency benchmarks, and XAI evaluation scripts.',
+      'Kept the project card focused on the verified repository contents rather than adding unsupported claims.',
     highlight:
-      'Compares within-dataset vs. cross-dataset accuracy alongside LIME & SHAP feature stability and SHAP-guided feature reduction.',
-    technologies: ['Python', 'PyTorch', 'Scikit-learn', 'LIME / SHAP', 'Pandas'],
-    githubUrl: 'https://github.com/SujayBWJ/dsc-ntc-dataset-shift',
+      'The public repository is Python-only and has no verified deployment attached.',
+    technologies: ['Python'],
+    githubUrl: 'https://github.com/SujayBWJ/Prahari',
   },
   {
     number: '04',
-    title: 'PriorityTask — Capacity & Backlog Engine',
+    title: 'INSENIO',
     description:
-      'Full-stack task manager with daily hour capacity enforcement, automatic lower-priority vaulting, and backlog recalculation.',
+      'Selected build reserved for the Insenio repository and its verified implementation details.',
     problem:
-      'Standard to-do lists let daily plans overflow unrealistically instead of dynamically rebalancing missed and low-priority work.',
+      'Repository details were not available in the connected public GitHub repositories during this pass.',
     contribution:
-      'Engineered the Flask backend, raw SQLite relational schema (users, tasks, vault), hashed-password sessions, and verification test scripts.',
+      'The card is intentionally kept factual until the canonical repository URL and README are supplied.',
     highlight:
-      'Deterministic capacity scheduler that drops excess low-priority items into a vault and recalculates missed backlogs on state change.',
-    technologies: ['Python', 'Flask', 'SQLite', 'JavaScript', 'HTML/CSS'],
-    githubUrl: 'https://github.com/SujayBWJ/PriorityTask',
-  },
-  {
-    number: '05',
-    title: 'Purair — Smart Poultry Air Quality IoT',
-    description:
-      'Winner of Hacksprint 5.0 (IoT Domain): real-time NH₃, CO₂, temperature, and humidity monitoring with automated fan & misting actuation.',
-    problem:
-      'Poor air quality in poultry farms silently harms bird health and egg yield while manual monitoring requires constant labor.',
-    contribution:
-      'Collaborated on the 24-hour national hackathon build integrating ESP32 sensor telemetry, Supabase data pipelines, and live monitoring UI.',
-    highlight:
-      'Threshold-driven automated actuator response paired with real-time Supabase persistence and mobile alerting.',
-    technologies: ['TypeScript', 'Supabase', 'ESP32 / C++', 'React', 'IoT Sensors'],
-    githubUrl: 'https://github.com/SujayBWJ/Purair',
-    liveUrl: 'https://clucking-tech-farm.vercel.app',
+      'No unsupported technology or deployment is shown while the source remains unverified.',
+    technologies: ['Repository details pending'],
+    githubUrl: 'https://github.com/SujayBWJ/Insenio',
   },
 ];

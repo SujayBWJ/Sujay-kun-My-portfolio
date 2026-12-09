@@ -7,25 +7,7 @@ export interface CurrentlyItem {
 }
 
 export const CURRENTLY_ITEMS: CurrentlyItem[] = [
-  {
-    lane: 'Learning',
-    title: 'System Design & C++ DSA (200+ Solved)',
-    detail:
-      'Deepening algorithmic problem-solving in C++ alongside backend reliability, database indexing, and distributed system design patterns.',
-    statusTag: 'DAILY PRACTICE',
-  },
-  {
-    lane: 'Building',
-    title: 'Agentic Gateways & Full-Stack Products',
-    detail:
-      'Iterating on x402 payment infrastructure (Threshold), campus tooling (Anvay), and leading Web Dev initiatives at GDG on Campus PESCE.',
-    statusTag: 'SHIPPING',
-  },
-  {
-    lane: 'Reading',
-    title: 'Explainable ML & Agent Architectures',
-    detail:
-      'Exploring cross-dataset robustness in lightweight PyTorch networks and practical autonomous agent workflows.',
-    statusTag: 'EXPLORING',
-  },
+  { lane: 'Learning', title: 'System Design & C++ DSA', detail: 'C++ problem solving alongside backend reliability.', statusTag: 'DAILY PRACTICE' },
+  { lane: 'Building', title: 'Agentic Gateways & Products', detail: 'Shipping Threshold, Anvay, and campus web initiatives.', statusTag: 'SHIPPING' },
+  { lane: 'Reading', title: 'Explainable ML & Agents', detail: 'Exploring robust PyTorch models and agent workflows.', statusTag: 'EXPLORING' },
 ];

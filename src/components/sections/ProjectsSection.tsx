@@ -86,25 +86,6 @@ const ProjectStallCard: React.FC<{ project: ProjectItem; compact?: boolean }> = 
         {project.description}
       </p>
 
-      {project.highlight ? (
-        <div
-          style={{
-            marginTop: '0.75rem',
-            padding: '0.55rem 0.7rem',
-            backgroundColor: '#FAF7F0',
-            borderLeft: '3px solid #D8232A',
-            fontSize: '0.8rem',
-            lineHeight: 1.48,
-            color: '#141110',
-          }}
-        >
-          <span className="mono-label mono-label--accent" style={{ fontSize: '0.66rem', display: 'block', marginBottom: '0.18rem' }}>
-            ENGINEERING // KEY IMPLEMENTATION
-          </span>
-          {project.highlight}
-        </div>
-      ) : null}
-
       <div
         style={{
           display: 'flex',
@@ -217,7 +198,7 @@ export const ProjectsSection: React.FC = () => {
               sectionLabel={region.sectionLabel}
               kanji={region.kanji}
               title="Selected Engineering Builds"
-              subtitle="Five verified repositories from github.com/SujayBWJ — systems, APIs, ML research, and hackathon winners."
+              subtitle="Four focused builds: campus tooling, agent payments, Python backend work, and Insenio."
             />
           </div>
 
@@ -268,7 +249,7 @@ export const ProjectsSection: React.FC = () => {
               sectionLabel={region.sectionLabel}
               kanji={region.kanji}
               title="Selected Engineering Builds"
-              subtitle="Five verified repositories from github.com/SujayBWJ — scroll horizontally through Ebisu Town stalls."
+              subtitle="Four focused builds — scroll horizontally through Ebisu Town stalls."
             />
           </div>
         </div>
