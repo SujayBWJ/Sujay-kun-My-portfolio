@@ -1,0 +1,47 @@
+:root {
+  /* Core Manga / Editorial Palette */
+  --color-bg: #f4efe6;
+  --color-bg-elevated: #faf7f0;
+  --color-surface: #ffffff;
+  --color-ink: #141110;
+  --color-ink-soft: rgba(20, 17, 16, 0.8);
+  --color-muted: #6e6862;
+  --color-border: #141110;
+  --color-border-subtle: rgba(20, 17, 16, 0.22);
+
+  /* Primary Accent */
+  --color-vermilion: #d8232a;
+  --color-vermilion-soft: rgba(216, 35, 42, 0.12);
+  --color-vermilion-hover: #b81a20;
+
+  /* Environmental Accents */
+  --color-forest: #355843;
+  --color-sakura: #e29eb0;
+  --color-mountain: #5f5b57;
+  --color-terracotta: #a8543a;
+  --color-pale-blue: #8cb0c2;
+  --color-gold: #e09c34;
+
+  /* Typography */
+  --font-display: 'Dela Gothic One', 'Barlow Condensed', sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Inter', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Sharp Geometry */
+  --container-max: 1340px;
+  --gutter: clamp(1.1rem, 3vw, 2.75rem);
+  --radius-none: 0px;
+
+  /* Hard Manga Ink Offset Shadows */
+  --shadow-manga: 5px 5px 0px #141110;
+  --shadow-manga-sm: 3px 3px 0px #141110;
+  --shadow-manga-red: 5px 5px 0px #d8232a;
+
+  /* Z-index layers */
+  --z-canvas: 0;
+  --z-sections: 10;
+  --z-progress: 30;
+  --z-nav: 40;
+  --z-header: 45;
+}

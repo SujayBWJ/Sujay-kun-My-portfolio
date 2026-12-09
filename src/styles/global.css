@@ -1,0 +1,333 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+::selection {
+  background-color: var(--color-vermilion);
+  color: var(--color-surface);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* Fixed 3D WebGL canvas behind scroll content */
+.wano-canvas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+}
+
+.wano-canvas-layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Scroll stage sits above canvas */
+.portfolio-scroll-root {
+  position: relative;
+  z-index: var(--z-sections);
+}
+
+.section-shell {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: clamp(5rem, 9vh, 6.75rem) var(--gutter) clamp(6.5rem, 11vh, 8.25rem);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+/* =====================================================================
+   TYPOGRAPHY SYSTEM — Heavy Angular Display + Condensed Technical Labels
+   ===================================================================== */
+.display-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.mono-label {
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.mono-label--accent {
+  color: var(--color-vermilion);
+}
+
+.tech-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.brush-accent {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.section-title {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.25vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  color: var(--color-ink);
+}
+
+/* =====================================================================
+   MANGA-INSPIRED SHARP ANGULAR PANELS & GRAPHIC ACCENTS
+   ===================================================================== */
+.manga-panel {
+  position: relative;
+  background-color: #faf7f0;
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: var(--shadow-manga);
+}
+
+.manga-panel--white {
+  position: relative;
+  background-color: #ffffff;
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: var(--shadow-manga);
+}
+
+.manga-panel--chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+
+.manga-panel--dark {
+  position: relative;
+  background-color: rgba(18, 14, 14, 0.94);
+  border: 2px solid var(--color-vermilion);
+  border-radius: 0;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+/* Subtle manga halftone dot band (sparingly used in accent strips) */
+.halftone-strip {
+  background-image: radial-gradient(rgba(20, 17, 16, 0.22) 1.15px, transparent 1.15px);
+  background-size: 6px 6px;
+}
+
+.halftone-strip--red {
+  background-image: radial-gradient(rgba(216, 35, 42, 0.28) 1.15px, transparent 1.15px);
+  background-size: 6px 6px;
+}
+
+/* Outlined manga section numerals */
+.manga-outline-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5.8vw, 5.2rem);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1.8px var(--color-ink);
+  user-select: none;
+  pointer-events: none;
+}
+
+.manga-outline-num--dark {
+  -webkit-text-stroke: 1.8px rgba(244, 239, 230, 0.45);
+}
+
+.placeholder-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 0;
+  border: 1.5px solid var(--color-vermilion);
+  background-color: rgba(216, 35, 42, 0.08);
+  color: var(--color-vermilion);
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* =====================================================================
+   SHARP SLANTED MANGA-COVER BUTTONS
+   ===================================================================== */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.65rem;
+  border-radius: 0;
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-vermilion);
+  color: var(--color-surface);
+  font-family: var(--font-condensed);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  box-shadow: var(--shadow-manga-sm);
+  transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-vermilion-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #141110;
+}
+
+.btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.65rem;
+  border-radius: 0;
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-bg-elevated);
+  color: var(--color-ink);
+  font-family: var(--font-condensed);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+  box-shadow: var(--shadow-manga-sm);
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-ink);
+  color: var(--color-bg-elevated);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #d8232a;
+}
+
+/* Top bar */
+.top-wordmark-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem var(--gutter);
+  pointer-events: none;
+}
+
+.top-wordmark-bar > * {
+  pointer-events: auto;
+}
+
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border-left: 2px solid rgba(244, 239, 230, 0.22);
+  padding-left: clamp(0rem, 2vw, 1.75rem);
+}
+
+.contact-input {
+  border-radius: 0 !important;
+  border: 2px solid rgba(244, 239, 230, 0.32) !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.contact-input:focus {
+  border-color: var(--color-vermilion) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-shell {
+    padding: 4.5rem 0.9rem 6.25rem;
+    min-height: auto;
+  }
+
+  .contact-channels {
+    border-left: none;
+    border-top: 2px solid rgba(244, 239, 230, 0.22);
+    padding-left: 0;
+    padding-top: 1.35rem;
+  }
+}

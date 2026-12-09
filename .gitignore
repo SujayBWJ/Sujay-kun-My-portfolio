@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build & TypeScript incremental artifacts
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+
+# Personal / non-repository resources
+resources/Profile.pdf
+resources/*.mp4
+
+# Logs & OS/IDE files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.local
