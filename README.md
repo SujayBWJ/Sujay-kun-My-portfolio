@@ -1,6 +1,6 @@
-# Sujay Bharadwaj — Wano Country Interactive Developer Portfolio
+# Sujay Bharadwaj: Wano Country Interactive Developer Portfolio
 
-An interactive 3D developer portfolio for **Sujay Bharadwaj** (Backend-focused Developer & Builder), built with React 19, TypeScript, Three.js / React Three Fiber, GSAP ScrollTrigger, Lenis, Framer Motion, and Zustand.
+An interactive 3D developer portfolio for **Sujay Bharadwaj**, a backend developer and builder. Built with React 19, TypeScript, Three.js / React Three Fiber, GSAP ScrollTrigger, Lenis, Framer Motion, and Zustand.
 
 > **Disclaimer:** Unofficial *One Piece* fan tribute. Not affiliated with or endorsed by Eiichiro Oda, Shueisha, or Toei Animation.
 

@@ -55,7 +55,7 @@ export const SkillsSection: React.FC = () => {
             sectionLabel={region.sectionLabel}
             kanji={region.kanji}
             title="Lanterns of Kibi"
-            subtitle="Practical capabilities grouped by discipline — no arbitrary percentage bars."
+            subtitle="Practical capabilities grouped by discipline, with no arbitrary percentage bars."
           />
 
           <div

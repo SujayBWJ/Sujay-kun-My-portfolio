@@ -226,7 +226,7 @@ export const WanoRegions3D: React.FC = () => {
       <WanoTerrainMesh />
 
       {/* ============================================================
-          02. FLOWER CAPITAL (Centre-North) — Telescopic GoT Emergence
+          02. FLOWER CAPITAL (Centre-North): Telescopic GoT Emergence
           ============================================================ */}
       <group ref={flowerRootRef} position={[0, flowerY, -18]}>
         <mesh ref={stonePlinthRef} position={[0, 0.45, -1.8]} castShadow receiveShadow>

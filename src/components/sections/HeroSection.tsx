@@ -66,45 +66,7 @@ export const HeroSection: React.FC = () => {
             borderTop: '5px solid #D8232A',
           }}
         >
-          {/* Wordmark + Status */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '0.5rem',
-              paddingBottom: '0.75rem',
-              borderBottom: '2px solid #141110',
-              marginBottom: '1rem',
-            }}
-          >
-            <span className="mono-label" style={{ color: '#141110', fontSize: '0.74rem' }}>
-              {PROFILE.wordmark}
-            </span>
-
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.2rem 0.52rem',
-                backgroundColor: '#141110',
-                color: '#FAF7F0',
-                clipPath: 'polygon(6px 0, 100% 0, 100% 100%, 0 100%)',
-              }}
-            >
-              <span style={{ width: 6, height: 6, backgroundColor: '#35C76A' }} />
-              <span
-                className="mono-label"
-                style={{ fontSize: '0.64rem', color: '#FAF7F0', letterSpacing: '0.14em' }}
-              >
-                {PROFILE.status}
-              </span>
-            </span>
-          </div>
-
-          {/* Role + Luffy Emblem */}
+          {/* Hero name + Luffy Emblem */}
           <div
             style={{
               display: 'flex',
@@ -114,30 +76,10 @@ export const HeroSection: React.FC = () => {
             }}
           >
             <div style={{ minWidth: 0 }}>
-              <p
-                className="mono-label mono-label--accent"
-                style={{
-                  margin: 0,
-                  display: 'flex',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: '0.3rem 0.5rem',
-                  fontSize: '0.78rem',
-                }}
-              >
-                <span>01 // {PROFILE.role}</span>
-                <span
-                  className="brush-accent"
-                  style={{ color: 'var(--color-muted)', fontSize: '0.84rem', whiteSpace: 'nowrap' }}
-                >
-                  和の国
-                </span>
-              </p>
-
               <h1
                 className="display-title"
                 style={{
-                  margin: '0.4rem 0 0',
+                  margin: 0,
                   fontSize: 'clamp(2.9rem, 5.2vw, 4.3rem)',
                   color: '#141110',
                 }}
@@ -173,21 +115,11 @@ export const HeroSection: React.FC = () => {
           <p
             style={{
               margin: '0.95rem 0 0',
-              fontSize: '0.98rem',
-              fontWeight: 600,
-              lineHeight: 1.44,
-              color: '#141110',
-            }}
-          >
-            {PROFILE.heroIntroLine1}
-          </p>
-          <p
-            style={{
-              margin: '0.4rem 0 0',
-              fontFamily: 'var(--font-condensed)',
-              fontSize: '0.98rem',
+              fontFamily: 'var(--font-sans)',
+              fontSize: '1rem',
               fontWeight: 500,
-              lineHeight: 1.55,
+              lineHeight: 1.6,
+              letterSpacing: '-0.01em',
               color: 'var(--color-ink-soft)',
             }}
           >

@@ -5,16 +5,12 @@ export interface StatItem {
 }
 
 export interface ProfileData {
-  wordmark: string;
   name: string;
   fullName: string;
-  role: string;
   headline: string;
   location: string;
   education: string;
   tagline: string;
-  status: string;
-  heroIntroLine1: string;
   heroIntroLine2: string;
   aboutHeading: string;
   aboutParagraphs: string[];
@@ -27,16 +23,12 @@ export interface ProfileData {
 }
 
 export const PROFILE: ProfileData = {
-  wordmark: 'SUJAY.BWJ // PORTFOLIO',
   name: 'Sujay',
   fullName: 'Sujay Bharadwaj',
-  role: 'Backend-focused Developer & Builder',
   headline: 'Backend Engineer | UI/UX & Graphics Designer | System Design & DSA',
   location: 'Mandya, Karnataka, India',
-  education: 'B.E. Computer Science & Business Systems — PES College of Engineering, Mandya (2024–2028)',
+  education: 'B.E. Computer Science & Business Systems, PES College of Engineering, Mandya (2024–2028)',
   tagline: 'I like building cool stuff',
-  status: 'OPEN TO SWE / FULL-STACK INTERNSHIPS',
-  heroIntroLine1: 'Backend-focused Developer & Builder — I like building cool stuff.',
   heroIntroLine2:
     'CSBS undergraduate at PESCE Mandya engineering APIs, agentic payment gateways, and full-stack web systems from Figma flow to deployed backend.',
   aboutHeading: 'Idea → Interface → Working System.',
@@ -60,7 +52,7 @@ export const PROFILE: ProfileData = {
       value: '14',
     },
     {
-      label: 'Hacksprint 5.0',
+      label: 'Anveshan 2025',
       value: 'Winner',
     },
   ],

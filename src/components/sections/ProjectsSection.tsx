@@ -249,7 +249,7 @@ export const ProjectsSection: React.FC = () => {
               sectionLabel={region.sectionLabel}
               kanji={region.kanji}
               title="Selected Engineering Builds"
-              subtitle="Four focused builds — scroll horizontally through Ebisu Town stalls."
+              subtitle="Four focused builds. Scroll horizontally through Ebisu Town stalls."
             />
           </div>
         </div>

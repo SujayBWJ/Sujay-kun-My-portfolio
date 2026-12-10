@@ -8,7 +8,7 @@ import { SectionHeading } from '../ui/SectionHeading';
 const CATEGORY_ICON: Record<AchievementItem['category'], React.ComponentType<{ size?: number }>> = {
   Certification: CheckCircle2,
   Award: Award,
-  Hackathon: Trophy,
+  Competition: Trophy,
   Technical: CheckCircle2,
   Writing: BookOpen,
 };
@@ -39,7 +39,7 @@ export const AchievementsSection: React.FC = () => {
             sectionLabel={region.sectionLabel}
             kanji={region.kanji}
             title="Northern Cemetery & Recognition"
-            subtitle="Verified hackathon wins, campus technical awards, leadership milestones, and certifications."
+            subtitle="Competition wins, campus technical awards, leadership milestones, and certifications."
           />
 
           <div
@@ -104,16 +104,18 @@ export const AchievementsSection: React.FC = () => {
                     {item.issuerOrContext}
                   </div>
 
-                  <p
-                    style={{
-                      margin: 0,
-                      fontSize: '0.89rem',
-                      lineHeight: 1.56,
-                      color: 'var(--color-ink-soft)',
-                    }}
-                  >
-                    {item.detail}
-                  </p>
+                  {item.detail ? (
+                    <p
+                      style={{
+                        margin: 0,
+                        fontSize: '0.89rem',
+                        lineHeight: 1.56,
+                        color: 'var(--color-ink-soft)',
+                      }}
+                    >
+                      {item.detail}
+                    </p>
+                  ) : null}
 
                   {item.isPlaceholder ? (
                     <div style={{ marginTop: 'auto', paddingTop: '0.35rem' }}>

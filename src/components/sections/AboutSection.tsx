@@ -188,7 +188,7 @@ export const AboutSection: React.FC = () => {
               }}
             >
               <span className="mono-label mono-label--accent" style={{ fontSize: '0.72rem' }}>
-                FLOWER CAPITAL // TERRAIN &amp; PAGODAS EMERGING — KEEP SCROLLING
+                FLOWER CAPITAL // TERRAIN &amp; PAGODAS EMERGING. KEEP SCROLLING
               </span>
             </div>
           ) : null}

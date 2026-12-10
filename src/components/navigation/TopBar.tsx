@@ -52,7 +52,7 @@ export const TopBar: React.FC = () => {
             letterSpacing: '0.16em',
           }}
         >
-          {isMobile ? 'SUJAY' : PROFILE.wordmark}
+          {PROFILE.name.toUpperCase()}
         </span>
       </button>
 

@@ -93,7 +93,7 @@ export const ContactSection: React.FC = () => {
             sectionLabel={region.sectionLabel}
             kanji={region.kanji}
             title="LET'S BUILD SOMETHING."
-            subtitle="Looking for a backend-focused developer and builder for APIs, systems work, or ambitious products? Reach out directly."
+            subtitle="Looking for a developer and builder for APIs, systems work, or ambitious products? Reach out directly."
             dark
           />
 
@@ -310,9 +310,6 @@ export const ContactSection: React.FC = () => {
             >
               {PROFILE.disclaimer}
             </p>
-            <span className="mono-label" style={{ fontSize: '0.72rem', color: 'rgba(244, 239, 230, 0.5)' }}>
-              SUJAY · WANO PORTFOLIO
-            </span>
           </footer>
         </div>
       </div>

@@ -329,7 +329,7 @@ export const WanoTerrainMesh: React.FC = () => {
         />
       </mesh>
 
-      {/* ONIGASHIMA — Horned Skull Island rising off Southern Coast */}
+      {/* ONIGASHIMA: Horned Skull Island rising off Southern Coast */}
       <group ref={onigashimaGroupRef} position={[2, -0.2, 44]}>
         <mesh position={[0, 0.35, 0]} receiveShadow castShadow>
           <cylinderGeometry args={[10.5, 13.5, 1.9, 32]} />

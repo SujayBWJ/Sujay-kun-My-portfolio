@@ -98,9 +98,12 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         <p
           style={{
             margin: '0.8rem 0 0',
-            maxWidth: '60ch',
-            fontSize: '0.96rem',
+            maxWidth: '62ch',
+            fontFamily: 'var(--font-sans)',
+            fontSize: '1rem',
+            fontWeight: 500,
             lineHeight: 1.6,
+            letterSpacing: '-0.01em',
             color: dark ? 'rgba(244, 239, 230, 0.78)' : 'var(--color-ink-soft)',
           }}
         >

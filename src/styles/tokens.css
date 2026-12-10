@@ -24,8 +24,8 @@
 
   /* Typography */
   --font-display: 'Dela Gothic One', 'Barlow Condensed', sans-serif;
-  --font-condensed: 'Barlow Condensed', 'Inter', sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Layout & Sharp Geometry */
