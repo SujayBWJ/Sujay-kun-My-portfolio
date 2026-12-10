@@ -87,7 +87,9 @@ export const ExperienceSection: React.FC = () => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'minmax(48px, 80px) 1fr',
+              gridTemplateColumns: isMobile
+                ? 'minmax(36px, 48px) minmax(0, 1fr)'
+                : 'minmax(48px, 80px) minmax(0, 1fr)',
               gap: 'clamp(0.75rem, 2.5vw, 1.75rem)',
               alignItems: 'stretch',
             }}
@@ -127,11 +129,12 @@ export const ExperienceSection: React.FC = () => {
             </div>
 
             {/* Milestones */}
-            <div style={{ display: 'grid', gap: '1.15rem' }}>
+            <div style={{ display: 'grid', minWidth: 0, gap: '1.15rem' }}>
               {EXPERIENCE_MILESTONES.map((item) => (
                 <article
                   key={item.id}
                   style={{
+                    minWidth: 0,
                     backgroundColor: '#FFFFFF',
                     border: '2px solid #141110',
                     boxShadow: '4px 4px 0px #141110',

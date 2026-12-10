@@ -153,30 +153,43 @@ export const ProjectsSection: React.FC = () => {
   const region = WANO_REGIONS[2];
   const isMobile = useScrollStore((s) => s.isMobile);
   const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isMobile || !sectionRef.current || !trackRef.current) return;
+    if (isMobile || !sectionRef.current || !stageRef.current || !trackRef.current) return;
 
     const ctx = gsap.context(() => {
       const track = trackRef.current;
       const section = sectionRef.current;
-      if (!track || !section) return;
+      const stage = stageRef.current;
+      if (!track || !section || !stage) return;
 
-      ScrollTrigger.create({
-        trigger: section,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.4,
-        onUpdate: (self) => {
-          const maxShift = Math.max(0, track.scrollWidth - window.innerWidth + 140);
-          const travelFrac = Math.min(1, self.progress / 0.85);
-          scrollMutable.projectsProgress = travelFrac;
-          gsap.set(track, {
-            x: -maxShift * travelFrac,
-          });
+      const getMaxShift = () => Math.max(0, track.scrollWidth - track.clientWidth);
+      const getScrollDistance = () =>
+        Math.max(window.innerHeight * 1.2, getMaxShift() * 1.65);
+
+      gsap.to(track, {
+        x: () => -getMaxShift(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => `+=${getScrollDistance()}`,
+          pin: stage,
+          pinSpacing: true,
+          anticipatePin: 1,
+          scrub: 1.25,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            scrollMutable.projectsProgress = self.progress;
+          },
         },
       });
+
+      if (document.fonts) {
+        void document.fonts.ready.then(() => ScrollTrigger.refresh());
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -218,14 +231,13 @@ export const ProjectsSection: React.FC = () => {
       id="region-projects"
       style={{
         position: 'relative',
-        height: '250vh',
+        minHeight: '100vh',
         width: '100%',
       }}
     >
       <div
+        ref={stageRef}
         style={{
-          position: 'sticky',
-          top: 0,
           height: '100vh',
           width: '100%',
           overflow: 'hidden',

@@ -24,6 +24,7 @@ export function useLenisScrollTrigger() {
   const isMobile = useScrollStore((s) => s.isMobile);
   const setActiveRegionIndex = useScrollStore((s) => s.setActiveRegionIndex);
   const setAboutStageActive = useScrollStore((s) => s.setAboutStageActive);
+  const setOpeningActive = useScrollStore((s) => s.setOpeningActive);
   const registerNavigateHandler = useScrollStore((s) => s.registerNavigateHandler);
 
   useEffect(() => {
@@ -54,50 +55,39 @@ export function useLenisScrollTrigger() {
 
       const heroSpan = spans[0];
       const aboutSpan = spans[1];
+      const aboutSettleY = aboutSpan
+        ? aboutSpan.top + Math.max(0, aboutSpan.height - window.innerHeight) * 0.78
+        : window.innerHeight;
+      const mapFlyStart = heroSpan.top + heroSpan.height * 0.42;
+      const mapFlyProgress = aboutSpan
+        ? clamp01((scrollY - mapFlyStart) / Math.max(1, aboutSettleY - mapFlyStart))
+        : 0;
+      setOpeningActive(mapFlyProgress < 0.45);
+      const easedRange = (value: number, start: number, end: number) => {
+        const progress = clamp01((value - start) / (end - start));
+        return progress * progress * (3 - 2 * progress);
+      };
 
       // ================================================================
       // 2D-to-3D Map Transformation Driver (Hero -> Flower Capital)
       // ================================================================
       if (aboutSpan) {
-        const morphStart = heroSpan.top + Math.max(80, heroSpan.height * 0.18);
-        const aboutExploreTop =
-          aboutSpan.top + Math.max(0, aboutSpan.height - window.innerHeight) * 0.72;
-        const morphSpan = Math.max(1, aboutExploreTop - morphStart);
-        const morphT = clamp01((scrollY - morphStart) / morphSpan);
-
-        // Stage 1 -> 2: Terrain rises first (0.05..0.55)
-        scrollMutable.terrainElevation = clamp01((morphT - 0.04) / 0.48);
-        // Stage 3: Flower Capital pagodas & sakura emerge (0.28..0.85)
-        scrollMutable.flowerEmergence = clamp01((morphT - 0.28) / 0.56);
-        // Remaining regions emerge smoothly once entering 3D exploration
-        scrollMutable.worldPropsEmergence = clamp01((morphT - 0.35) / 0.55);
-        // Overview 2D map pins fade out smoothly as camera leaves top-down overview
-        scrollMutable.mapLabelsOpacity = 1 - clamp01(morphT / 0.25);
+        scrollMutable.terrainElevation = easedRange(mapFlyProgress, 0, 0.66);
+        scrollMutable.flowerEmergence = easedRange(mapFlyProgress, 0.24, 0.76);
+        scrollMutable.worldPropsEmergence = easedRange(mapFlyProgress, 0.36, 0.88);
+        scrollMutable.mapLabelsOpacity = 1 - easedRange(mapFlyProgress, 0.4, 0.76);
 
         // Show About panel in Stage 5 (once camera & architecture have arrived)
-        setAboutStageActive(morphT >= 0.62 || isMobile);
+        setAboutStageActive(mapFlyProgress >= 0.66 || isMobile);
       }
 
       // Compute continuous segmentFloat across all 9 regions
       let activeIdx = 0;
       let segFloat = 0;
 
-      // Special continuous camera curve between Hero (0) and Flower Capital (1)
-      // so the camera begins descending during the Hero -> About runway and settles at About Stage 5
-      const aboutSettleY = aboutSpan
-        ? aboutSpan.top + Math.max(0, aboutSpan.height - window.innerHeight) * 0.78
-        : window.innerHeight;
-
       if (scrollY < aboutSettleY && aboutSpan) {
-        const transitionStart = heroSpan.top + Math.max(60, heroSpan.height * 0.14);
-        if (scrollY <= transitionStart) {
-          segFloat = 0;
-          activeIdx = 0;
-        } else {
-          const frac = clamp01((scrollY - transitionStart) / Math.max(1, aboutSettleY - transitionStart));
-          segFloat = frac;
-          activeIdx = frac > 0.45 ? 1 : 0;
-        }
+        segFloat = mapFlyProgress;
+        activeIdx = mapFlyProgress > 0.45 ? 1 : 0;
       } else {
         for (let i = 1; i < spans.length; i++) {
           const curr = spans[i];
@@ -148,10 +138,11 @@ export function useLenisScrollTrigger() {
 
     if (!prefersReducedMotion) {
       lenis = new Lenis({
-        duration: isMobile ? 0.95 : 1.18,
+        duration: isMobile ? 1.1 : 1.4,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
-        touchMultiplier: 1.4,
+        wheelMultiplier: 0.88,
+        touchMultiplier: 1.15,
       });
 
       if (document.body.dataset.scrollLocked === 'true') {
@@ -177,8 +168,36 @@ export function useLenisScrollTrigger() {
       }
     };
 
+    let pendingRegion: RegionId | null = null;
+    const scrollToRegion = (id: RegionId) => {
+      const targetEl = document.getElementById(`region-${id}`);
+      if (!targetEl) return;
+
+      let targetScrollTop = targetEl.offsetTop;
+      if (id === 'about' && !isMobile) {
+        const extra = Math.max(0, targetEl.offsetHeight - window.innerHeight);
+        targetScrollTop += extra * 0.85;
+      }
+
+      if (lenis) {
+        lenis.scrollTo(targetScrollTop, { duration: 1.6 });
+      } else {
+        window.scrollTo({
+          top: targetScrollTop,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      }
+    };
+
     const onModalOpen = () => lenis?.stop();
-    const onModalClose = () => lenis?.start();
+    const onModalClose = () => {
+      lenis?.start();
+      if (pendingRegion) {
+        const region = pendingRegion;
+        pendingRegion = null;
+        scrollToRegion(region);
+      }
+    };
     const onResize = () => {
       measureSpans();
       ScrollTrigger.refresh();
@@ -190,25 +209,22 @@ export function useLenisScrollTrigger() {
     window.addEventListener('portfolio:modal-open', onModalOpen);
     window.addEventListener('portfolio:modal-close', onModalClose);
 
+    let active = true;
+    if (document.fonts) {
+      void document.fonts.ready.then(() => {
+        if (!active) return;
+        measureSpans();
+        ScrollTrigger.refresh();
+        syncScrollMetrics(lenis?.scroll ?? window.scrollY);
+      });
+    }
+
     registerNavigateHandler((id: RegionId) => {
-      const targetEl = document.getElementById(`region-${id}`);
-      if (!targetEl) return;
-
-      // For About (Flower Capital), scroll directly to Stage 5 exploration landing
-      let targetScrollTop = targetEl.offsetTop;
-      if (id === 'about' && !isMobile) {
-        const extra = Math.max(0, targetEl.offsetHeight - window.innerHeight);
-        targetScrollTop = targetEl.offsetTop + extra * 0.85;
+      if (document.body.dataset.scrollLocked === 'true') {
+        pendingRegion = id;
+        return;
       }
-
-      if (lenis) {
-        lenis.scrollTo(targetScrollTop, { duration: 1.35 });
-      } else {
-        window.scrollTo({
-          top: targetScrollTop,
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        });
-      }
+      scrollToRegion(id);
     });
 
     const settleTimer = window.setTimeout(() => {
@@ -218,6 +234,7 @@ export function useLenisScrollTrigger() {
     }, 350);
 
     return () => {
+      active = false;
       window.clearTimeout(settleTimer);
       window.removeEventListener('scroll', onNativeScroll);
       window.removeEventListener('resize', onResize);
@@ -229,5 +246,5 @@ export function useLenisScrollTrigger() {
       }
       lenis?.destroy();
     };
-  }, [prefersReducedMotion, isMobile, setActiveRegionIndex, setAboutStageActive, registerNavigateHandler]);
+  }, [prefersReducedMotion, isMobile, setActiveRegionIndex, setAboutStageActive, setOpeningActive, registerNavigateHandler]);
 }

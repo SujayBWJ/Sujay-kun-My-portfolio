@@ -108,6 +108,8 @@ export const WanoTerrainMesh: React.FC = () => {
     const mat = new THREE.MeshToonMaterial({
       map: textures.terrainBrush,
       gradientMap: textures.toonGradient,
+      transparent: true,
+      alphaTest: 0.02,
     });
 
     mat.onBeforeCompile = (shader) => {
@@ -152,7 +154,14 @@ export const WanoTerrainMesh: React.FC = () => {
           `#include <map_fragment>
           vec4 flatMapColor = texture2D(uMap2D, vWanoMapUv);
           vec3 elevatedTerrainColor = diffuseColor.rgb * vColor3D;
-          diffuseColor.rgb = mix(flatMapColor.rgb, elevatedTerrainColor, smoothstep(0.14, 0.86, uElevation));`
+          float morphBlend = smoothstep(0.14, 0.86, uElevation);
+          float edgeDistance = min(
+            min(vWanoMapUv.x, 1.0 - vWanoMapUv.x),
+            min(vWanoMapUv.y, 1.0 - vWanoMapUv.y)
+          );
+          float edgeFade = smoothstep(0.0, 0.035, edgeDistance);
+          diffuseColor.rgb = mix(flatMapColor.rgb, elevatedTerrainColor, morphBlend);
+          diffuseColor.a *= mix(flatMapColor.a, 1.0, morphBlend) * edgeFade;`
         );
     };
     mat.customProgramCacheKey = () => 'wano-map-morph-v1';

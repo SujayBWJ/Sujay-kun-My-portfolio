@@ -21,6 +21,8 @@
   --color-terracotta: #a8543a;
   --color-pale-blue: #8cb0c2;
   --color-gold: #e09c34;
+  --sea: #86aec1;
+  --sea-deep: var(--sea);
 
   /* Typography */
   --font-display: 'Dela Gothic One', 'Barlow Condensed', sans-serif;

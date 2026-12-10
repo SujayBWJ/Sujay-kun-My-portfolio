@@ -52,15 +52,11 @@ export function getWano2DMapTexture(): THREE.CanvasTexture {
   canvas.height = H;
   const ctx = canvas.getContext('2d')!;
 
-  // 1. Warm Aged Parchment Sea Base + Subtle Cartographic Grid
-  ctx.fillStyle = '#E8DFCF';
-  ctx.fillRect(0, 0, W, H);
-
-  // Subtle paper grain
+  // 1. Cartographic water grain floats over the canvas sky and ocean.
   for (let i = 0; i < 2400; i++) {
     const gx = (i * 197) % W;
     const gy = (i * 313) % H;
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,250,240,0.28)' : 'rgba(130,115,96,0.08)';
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(244,239,230,0.14)' : 'rgba(36,62,72,0.08)';
     ctx.fillRect(gx, gy, 18 + (i % 26), 2 + (i % 4));
   }
 
@@ -81,7 +77,7 @@ export function getWano2DMapTexture(): THREE.CanvasTexture {
   }
 
   // Ukiyo-e ocean ripple arcs outside coastline
-  ctx.strokeStyle = 'rgba(72, 102, 118, 0.24)';
+  ctx.strokeStyle = 'rgba(244, 239, 230, 0.34)';
   ctx.lineWidth = 2;
   for (let py = 60; py < H; py += 76) {
     for (let px = 60; px < W; px += 128) {
@@ -114,7 +110,7 @@ export function getWano2DMapTexture(): THREE.CanvasTexture {
   // Outer coastal water-wash halo
   ctx.save();
   buildCoastPath(-2.2);
-  ctx.fillStyle = 'rgba(138, 174, 190, 0.26)';
+  ctx.fillStyle = 'rgba(202, 225, 230, 0.38)';
   ctx.fill();
   ctx.restore();
 

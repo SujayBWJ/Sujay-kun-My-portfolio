@@ -127,27 +127,15 @@ export const BountyPosterReveal: React.FC<BountyPosterRevealProps> = ({ onClose 
         </button>
 
         <article className="bounty-poster">
-          <div className="bounty-poster__sheet">
-            <header className="bounty-poster__header">
-              <h2 className="bounty-poster__wanted" id="bounty-poster-title">WANTED</h2>
-              <p className="bounty-poster__status">DEAD OR ALIVE</p>
-            </header>
-
-            <div className="bounty-poster__portrait-frame">
-              <img
-                className="bounty-poster__portrait"
-                src={BOUNTY_POSTER.portraitSrc}
-                alt="Illustrated portrait of Sujay in ink and halftone"
-                decoding="async"
-              />
-            </div>
-
-            <p className="bounty-poster__name">{BOUNTY_POSTER.name}</p>
-            <p className="bounty-poster__amount">
-              <span>{BOUNTY_POSTER.currency}</span>
-              <span>{bountyAmount}</span>
-            </p>
-          </div>
+          <h2 className="bounty-poster__label" id="bounty-poster-title">
+            WANTED, DEAD OR ALIVE: {BOUNTY_POSTER.name}
+          </h2>
+          <img
+            className="bounty-poster__art"
+            src={BOUNTY_POSTER.posterSrc}
+            alt={`WANTED poster for ${BOUNTY_POSTER.name}, with an illustrated portrait and a ${BOUNTY_POSTER.currency}${bountyAmount} bounty.`}
+            decoding="async"
+          />
         </article>
       </section>
     </div>,

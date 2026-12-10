@@ -1,10 +1,14 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { Html } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { WANO_REGIONS, type RegionId } from '../../data/regions';
 import { scrollMutable } from '../../store/scrollMutable';
 import { useScrollStore } from '../../store/useScrollStore';
+
+interface WanoMapPinsProps {
+  portalElement: HTMLElement;
+}
 
 const MAP_REGION_ITEMS: Array<{
   id: RegionId;
@@ -49,20 +53,6 @@ const MAP_REGION_ITEMS: Array<{
     pos: [-22, 0.25, 11],
   },
   {
-    id: 'process',
-    label: 'UDON',
-    kanji: '兎丼',
-    roleTag: 'PROCESS',
-    pos: [-7, 0.25, 8],
-  },
-  {
-    id: 'currently',
-    label: 'HAKUMAI',
-    kanji: '白舞',
-    roleTag: 'CURRENTLY',
-    pos: [20, 0.25, 11],
-  },
-  {
     id: 'contact',
     label: 'ONIGASHIMA',
     kanji: '鬼ヶ島',
@@ -75,12 +65,16 @@ const MAP_REGION_ITEMS: Array<{
  * Interactive Japanese map labels pinned directly onto the 2D Wano map
  * during Stage 1 (Flat Map Overview), fading smoothly out as the camera dives into 3D.
  */
-export const WanoMapPins: React.FC = () => {
+export const WanoMapPins: React.FC<WanoMapPinsProps> = ({ portalElement }) => {
   const activeRegionId = useScrollStore((s) => s.activeRegionId);
   const hoveredMapRegion = useScrollStore((s) => s.hoveredMapRegion);
   const setHoveredMapRegion = useScrollStore((s) => s.setHoveredMapRegion);
   const navigateToRegion = useScrollStore((s) => s.navigateToRegion);
   const isMobile = useScrollStore((s) => s.isMobile);
+  const portalRef = useMemo<React.RefObject<HTMLElement>>(
+    () => ({ current: portalElement }),
+    [portalElement]
+  );
 
   const wrapperRefs = useRef<Array<HTMLDivElement | null>>([]);
   const beaconRefs = useRef<Array<THREE.Mesh | null>>([]);
@@ -104,10 +98,8 @@ export const WanoMapPins: React.FC = () => {
     });
   });
 
-  if (isMobile) return null;
-
   return (
-    <group>
+    <group visible={!isMobile}>
       {MAP_REGION_ITEMS.map((item, idx) => {
         const isHovered = hoveredMapRegion === item.id;
         const isSelected = activeRegionId === item.id;
@@ -131,12 +123,15 @@ export const WanoMapPins: React.FC = () => {
               />
             </mesh>
 
-            <Html center zIndexRange={[15, 5]}>
+            <Html center portal={portalRef} pointerEvents="auto" zIndexRange={[15, 5]}>
               <div
                 ref={(el) => {
                   wrapperRefs.current[idx] = el;
                 }}
-                style={{ transition: 'transform 140ms ease' }}
+                style={{
+                  display: isMobile ? 'none' : undefined,
+                  transition: 'transform 140ms ease',
+                }}
               >
                 <button
                   type="button"

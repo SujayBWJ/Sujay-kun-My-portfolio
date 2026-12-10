@@ -6,9 +6,7 @@ import {
   Store,
   Route,
   Flame,
-  Pickaxe,
   Snowflake,
-  Sprout,
   Skull,
 } from 'lucide-react';
 import { WANO_REGIONS, type RegionId } from '../../data/regions';
@@ -20,9 +18,7 @@ const REGION_ICONS: Record<RegionId, React.ComponentType<{ size?: number; stroke
   projects: Store,
   experience: Route,
   skills: Flame,
-  process: Pickaxe,
   achievements: Snowflake,
-  currently: Sprout,
   contact: Skull,
 };
 
@@ -30,6 +26,7 @@ export const BottomNav: React.FC = () => {
   const activeRegionIndex = useScrollStore((s) => s.activeRegionIndex);
   const navigateToRegion = useScrollStore((s) => s.navigateToRegion);
   const isMobile = useScrollStore((s) => s.isMobile);
+  const isOpeningActive = useScrollStore((s) => s.isOpeningActive);
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   useEffect(() => {
@@ -45,14 +42,20 @@ export const BottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Wano Country Regions"
+      aria-hidden={isOpeningActive}
+      inert={isOpeningActive}
       style={{
         position: 'fixed',
         bottom: isMobile ? '0.65rem' : '1rem',
         left: '50%',
-        transform: 'translateX(-50%)',
         zIndex: 'var(--z-nav)',
         maxWidth: isMobile ? 'calc(100vw - 1.2rem)' : 'min(95vw, 1020px)',
         width: isMobile ? 'calc(100vw - 1.2rem)' : 'auto',
+        opacity: isOpeningActive ? 0 : 1,
+        visibility: isOpeningActive ? 'hidden' : 'visible',
+        transform: isOpeningActive ? 'translate(-50%, 10px)' : 'translate(-50%, 0)',
+        pointerEvents: isOpeningActive ? 'none' : 'auto',
+        transition: `opacity 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear ${isOpeningActive ? '280ms' : '0ms'}`,
       }}
     >
       <div

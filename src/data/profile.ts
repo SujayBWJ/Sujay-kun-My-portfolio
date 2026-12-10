@@ -30,7 +30,7 @@ export const PROFILE: ProfileData = {
   education: 'B.E. Computer Science & Business Systems, PES College of Engineering, Mandya (2024–2028)',
   tagline: 'I like building cool stuff',
   heroIntroLine2:
-    'CSBS undergraduate at PESCE Mandya engineering APIs, agentic payment gateways, and full-stack web systems from Figma flow to deployed backend.',
+    "I love building cool things, and I do my best work when I'm doing what I love.",
   aboutHeading: 'Idea → Interface → Working System.',
   aboutParagraphs: [
     'I am Sujay Bharadwaj, a Computer Science & Business Systems undergraduate at PES College of Engineering, Mandya, focused on backend engineering, full-stack product delivery, and Data Structures & Algorithms in C++.',

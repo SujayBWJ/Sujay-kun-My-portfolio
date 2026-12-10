@@ -4,9 +4,7 @@ export type RegionId =
   | 'projects'
   | 'experience'
   | 'skills'
-  | 'process'
   | 'achievements'
-  | 'currently'
   | 'contact';
 
 export interface RegionConfig {
@@ -50,6 +48,8 @@ export const WANO_MAP_BOUNDS = {
   centerZ: 7,
 } as const;
 
+export const WANO_SEA_COLOR = '#86AEC1';
+
 export const WANO_REGIONS: RegionConfig[] = [
   {
     id: 'hero',
@@ -65,8 +65,8 @@ export const WANO_REGIONS: RegionConfig[] = [
     cameraPosition: [-16, 118, 12],
     cameraTarget: [-16, 0, 4],
     fov: 46,
-    skyColor: '#E8DFCF',
-    fogColor: '#E8DFCF',
+    skyColor: '#86AEC1',
+    fogColor: '#86AEC1',
     fogNear: 145,
     fogFar: 280,
     sunColor: '#FFF0D6',
@@ -155,31 +155,11 @@ export const WANO_REGIONS: RegionConfig[] = [
     ambientIntensity: 0.76,
   },
   {
-    id: 'process',
-    index: '06',
-    regionName: 'UDON',
-    kanji: '兎丼',
-    sectionLabel: '06. UDON / HOW I WORK',
-    navLabel: 'Process',
-    worldCenter: [-7, 8],
-    panelSide: 'left',
-    cameraPosition: [-16, 8.8, 17],
-    cameraTarget: [-5, 2.4, 8],
-    fov: 42,
-    skyColor: '#E8DBD0',
-    fogColor: '#E8DBD0',
-    fogNear: 28,
-    fogFar: 102,
-    sunColor: '#FFD9BC',
-    sunIntensity: 1.8,
-    ambientIntensity: 0.75,
-  },
-  {
     id: 'achievements',
-    index: '07',
+    index: '06',
     regionName: 'RINGO',
     kanji: '鈴後',
-    sectionLabel: '07. RINGO / ACHIEVEMENTS',
+    sectionLabel: '06. RINGO / ACHIEVEMENTS',
     navLabel: 'Achievements',
     worldCenter: [24, -18],
     panelSide: 'left',
@@ -195,31 +175,11 @@ export const WANO_REGIONS: RegionConfig[] = [
     ambientIntensity: 0.88,
   },
   {
-    id: 'currently',
-    index: '08',
-    regionName: 'HAKUMAI',
-    kanji: '白舞',
-    sectionLabel: '08. HAKUMAI / CURRENTLY',
-    navLabel: 'Currently',
-    worldCenter: [20, 10],
-    panelSide: 'left',
-    cameraPosition: [10, 9.2, 21],
-    cameraTarget: [22, 2.0, 10],
-    fov: 44,
-    skyColor: '#E4EBE6',
-    fogColor: '#E4EBE6',
-    fogNear: 32,
-    fogFar: 118,
-    sunColor: '#FFF5E4',
-    sunIntensity: 1.85,
-    ambientIntensity: 0.84,
-  },
-  {
     id: 'contact',
-    index: '09',
+    index: '07',
     regionName: 'ONIGASHIMA',
     kanji: '鬼ヶ島',
-    sectionLabel: '09. ONIGASHIMA / CONTACT',
+    sectionLabel: '07. ONIGASHIMA / CONTACT',
     navLabel: 'Contact',
     worldCenter: [2, 44],
     panelSide: 'left',

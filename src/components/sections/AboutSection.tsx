@@ -148,7 +148,7 @@ export const AboutSection: React.FC = () => {
       id="region-about"
       style={{
         position: 'relative',
-        height: '240vh',
+        height: '100vh',
         width: '100%',
         pointerEvents: 'none',
       }}

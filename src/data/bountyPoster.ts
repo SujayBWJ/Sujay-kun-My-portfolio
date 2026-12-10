@@ -1,6 +1,6 @@
 export const BOUNTY_POSTER = {
-  name: 'SUJAY',
+  name: 'SUJAY BHARADWAJ',
   amount: 6_700_000_000,
   currency: 'B$',
-  portraitSrc: '/bounty-portrait.jpg',
+  posterSrc: '/bounty-poster.jpg',
 } as const;

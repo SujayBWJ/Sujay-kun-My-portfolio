@@ -3,7 +3,7 @@
  * so 60fps camera, terrain morphing, and architectural emergence never trigger React re-renders.
  */
 export const scrollMutable = {
-  /** Normalized overall scroll progress (0..1) across all 9 Wano regions */
+  /** Normalized overall scroll progress (0..1) across all 7 Wano regions */
   progress: 0,
   /** Current continuous segment float (0..8) */
   segmentFloat: 0,
@@ -19,8 +19,6 @@ export const scrollMutable = {
   projectsProgress: 0,
   /** Normalized progress within Kuri Experience path animation (0..1) */
   experienceProgress: 0,
-  /** Normalized progress within Udon 4-chamber progression (0..1) */
-  processProgress: 0,
   /** Mouse parallax normalized offsets (-1..1) */
   pointerX: 0,
   pointerY: 0,

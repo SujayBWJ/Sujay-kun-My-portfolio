@@ -5,6 +5,7 @@ import { scrollMutable } from '../../store/scrollMutable';
 import { useScrollStore } from '../../store/useScrollStore';
 import { getAnimeTextures } from './animeMaterials';
 import { sampleWanoTerrain } from './WanoTerrainMesh';
+import { WANO_SEA_COLOR } from '../../data/regions';
 
 const BOAT_POSITIONS: Array<{
   pos: [number, number, number];
@@ -53,7 +54,7 @@ export const OceanAndBoats: React.FC = () => {
       // Keep surrounding sea just below the 2D flat map (y = 0.02) during Stage 1,
       // then reveal ocean around elevated island cliffs in 3D!
       oceanRef.current.position.y = -0.35 + (prefersReducedMotion ? 0 : Math.sin(t * 0.55) * 0.05);
-      oceanRef.current.visible = elev > 0.05;
+      oceanRef.current.visible = elev > 0.001;
     }
 
     if (seaPropsGroupRef.current) {
@@ -89,9 +90,9 @@ export const OceanAndBoats: React.FC = () => {
     <group>
       {/* Ukiyo-e Cel-Shaded Calm Ocean */}
       <mesh ref={oceanRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.35, 8]} receiveShadow>
-        <circleGeometry args={[175, isMobile ? 36 : 64]} />
+        <circleGeometry args={[600, isMobile ? 48 : 96]} />
         <meshToonMaterial
-          color="#86AEC1"
+          color={WANO_SEA_COLOR}
           map={textures.waterRipple}
           gradientMap={textures.toonGradient}
         />

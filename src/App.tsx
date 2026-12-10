@@ -11,9 +11,7 @@ import { AboutSection } from './components/sections/AboutSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
 import { ExperienceSection } from './components/sections/ExperienceSection';
 import { SkillsSection } from './components/sections/SkillsSection';
-import { ProcessSection } from './components/sections/ProcessSection';
 import { AchievementsSection } from './components/sections/AchievementsSection';
-import { CurrentlySection } from './components/sections/CurrentlySection';
 import { ContactSection } from './components/sections/ContactSection';
 
 const WanoCanvas = lazy(() =>
@@ -37,7 +35,7 @@ class CanvasErrorBoundary extends Component<{ children: ReactNode }, CanvasBound
         <div
           className="wano-canvas-layer"
           aria-hidden="true"
-          style={{ backgroundColor: 'var(--color-bg)' }}
+          style={{ backgroundColor: 'var(--sea)' }}
         />
       );
     }
@@ -58,7 +56,7 @@ export const App: React.FC = () => {
             <div
               className="wano-canvas-layer"
               aria-hidden="true"
-              style={{ backgroundColor: '#E9E4DB' }}
+              style={{ backgroundColor: 'var(--sea)' }}
             />
           }
         >
@@ -76,9 +74,7 @@ export const App: React.FC = () => {
         <ProjectsSection />
         <ExperienceSection />
         <SkillsSection />
-        <ProcessSection />
         <AchievementsSection />
-        <CurrentlySection />
         <ContactSection />
       </main>
 

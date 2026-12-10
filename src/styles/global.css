@@ -8,7 +8,7 @@
 
 html {
   font-size: 16px;
-  background-color: var(--color-bg);
+  background-color: var(--sea);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -19,7 +19,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--color-bg);
+  background-color: var(--sea);
   color: var(--color-ink);
   overflow-x: hidden;
   font-weight: 400;
@@ -49,12 +49,14 @@ textarea {
   inset: 0;
   z-index: var(--z-canvas);
   pointer-events: none;
+  background-color: var(--sea);
 }
 
 .wano-canvas-layer canvas {
   display: block;
   width: 100%;
   height: 100%;
+  background-color: var(--sea);
 }
 
 /* Scroll stage sits above canvas */

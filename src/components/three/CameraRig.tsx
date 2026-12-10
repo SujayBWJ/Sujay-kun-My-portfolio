@@ -1,7 +1,7 @@
 import React, { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { WANO_REGIONS } from '../../data/regions';
+import { WANO_REGIONS, WANO_SEA_COLOR } from '../../data/regions';
 import { scrollMutable } from '../../store/scrollMutable';
 import { useScrollStore } from '../../store/useScrollStore';
 
@@ -18,12 +18,9 @@ export const CameraRig: React.FC = () => {
   const smoothTarget = useRef(new THREE.Vector3(...WANO_REGIONS[0].cameraTarget));
   const desiredPos = useMemo(() => new THREE.Vector3(), []);
   const desiredTarget = useMemo(() => new THREE.Vector3(), []);
-  const colorA = useMemo(() => new THREE.Color(), []);
-  const colorB = useMemo(() => new THREE.Color(), []);
   const sunA = useMemo(() => new THREE.Color(), []);
   const sunB = useMemo(() => new THREE.Color(), []);
-  const fogA = useMemo(() => new THREE.Color(), []);
-  const fogB = useMemo(() => new THREE.Color(), []);
+  const seaColor = useMemo(() => new THREE.Color(WANO_SEA_COLOR), []);
 
   useFrame((_, delta) => {
     const clampedSegment = Math.max(
@@ -76,18 +73,12 @@ export const CameraRig: React.FC = () => {
     }
 
     // Atmosphere color & fog interpolation
-    colorA.set(regA.skyColor);
-    colorB.set(regB.skyColor);
-    colorA.lerp(colorB, t);
     if (scene.background instanceof THREE.Color) {
-      scene.background.copy(colorA);
+      scene.background.copy(seaColor);
     }
 
     if (scene.fog instanceof THREE.Fog) {
-      fogA.set(regA.fogColor);
-      fogB.set(regB.fogColor);
-      fogA.lerp(fogB, t);
-      scene.fog.color.copy(fogA);
+      scene.fog.color.copy(seaColor);
       scene.fog.near = THREE.MathUtils.lerp(regA.fogNear, regB.fogNear, t);
       scene.fog.far = THREE.MathUtils.lerp(regA.fogFar, regB.fogFar, t);
     }

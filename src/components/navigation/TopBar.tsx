@@ -1,4 +1,5 @@
 import React from 'react';
+import { Maximize2 } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { WANO_REGIONS } from '../../data/regions';
 import { useScrollStore } from '../../store/useScrollStore';
@@ -7,6 +8,7 @@ export const TopBar: React.FC = () => {
   const activeRegionIndex = useScrollStore((s) => s.activeRegionIndex);
   const navigateToRegion = useScrollStore((s) => s.navigateToRegion);
   const isMobile = useScrollStore((s) => s.isMobile);
+  const isOpeningActive = useScrollStore((s) => s.isOpeningActive);
   const activeRegion = WANO_REGIONS[activeRegionIndex] ?? WANO_REGIONS[0];
   const isDark = Boolean(activeRegion.isDarkScene);
 
@@ -14,6 +16,13 @@ export const TopBar: React.FC = () => {
   const frameBg = isDark ? 'rgba(20, 16, 16, 0.92)' : '#FAF7F0';
   const frameText = isDark ? '#F4EFE6' : '#141110';
   const shadowColor = isDark ? '#D8232A' : '#141110';
+  const openMap = () => {
+    if (isOpeningActive) {
+      navigateToRegion('hero');
+      return;
+    }
+    window.dispatchEvent(new Event('portfolio:map-open'));
+  };
 
   return (
     <header className="top-wordmark-bar">
@@ -56,7 +65,11 @@ export const TopBar: React.FC = () => {
         </span>
       </button>
 
-      <div
+      <button
+        type="button"
+        aria-label={isOpeningActive ? 'Enter the Wano map' : 'Open full-screen Wano map'}
+        aria-haspopup={isOpeningActive ? undefined : 'dialog'}
+        onClick={openMap}
         style={{
           background: frameBg,
           border: `2px solid ${frameBorder}`,
@@ -70,6 +83,7 @@ export const TopBar: React.FC = () => {
           whiteSpace: 'nowrap',
           maxWidth: isMobile ? 'calc(100vw - 7.5rem)' : 'none',
           overflow: 'hidden',
+          cursor: 'pointer',
           transition: 'background-color 220ms ease, color 220ms ease',
         }}
       >
@@ -104,8 +118,10 @@ export const TopBar: React.FC = () => {
           >
             {activeRegion.kanji}
           </span>
-        ) : null}
-      </div>
+        ) : (
+          <Maximize2 size={13} aria-hidden="true" />
+        )}
+      </button>
     </header>
   );
 };

@@ -6,17 +6,17 @@ interface ScrollStoreState {
   activeRegionId: RegionId;
   hoveredMapRegion: RegionId | null;
   aboutStageActive: boolean;
-  activeProcessChamber: number;
   isMobile: boolean;
   prefersReducedMotion: boolean;
   isTabVisible: boolean;
+  isOpeningActive: boolean;
   navigateHandler: ((id: RegionId) => void) | null;
   setActiveRegionIndex: (index: number) => void;
   setHoveredMapRegion: (id: RegionId | null) => void;
   setAboutStageActive: (active: boolean) => void;
-  setActiveProcessChamber: (chamber: number) => void;
   setViewportFlags: (isMobile: boolean, prefersReducedMotion: boolean) => void;
   setTabVisible: (visible: boolean) => void;
+  setOpeningActive: (active: boolean) => void;
   registerNavigateHandler: (fn: ((id: RegionId) => void) | null) => void;
   navigateToRegion: (id: RegionId) => void;
 }
@@ -26,10 +26,10 @@ export const useScrollStore = create<ScrollStoreState>((set, get) => ({
   activeRegionId: 'hero',
   hoveredMapRegion: null,
   aboutStageActive: false,
-  activeProcessChamber: 0,
   isMobile: false,
   prefersReducedMotion: false,
   isTabVisible: true,
+  isOpeningActive: true,
   navigateHandler: null,
 
   setActiveRegionIndex: (index) => {
@@ -51,12 +51,6 @@ export const useScrollStore = create<ScrollStoreState>((set, get) => ({
     set({ aboutStageActive: active });
   },
 
-  setActiveProcessChamber: (chamber) => {
-    const clamped = Math.max(0, Math.min(3, chamber));
-    if (get().activeProcessChamber === clamped) return;
-    set({ activeProcessChamber: clamped });
-  },
-
   setViewportFlags: (isMobile, prefersReducedMotion) => {
     const current = get();
     if (
@@ -71,6 +65,11 @@ export const useScrollStore = create<ScrollStoreState>((set, get) => ({
   setTabVisible: (visible) => {
     if (get().isTabVisible === visible) return;
     set({ isTabVisible: visible });
+  },
+
+  setOpeningActive: (active) => {
+    if (get().isOpeningActive === active) return;
+    set({ isOpeningActive: active });
   },
 
   registerNavigateHandler: (fn) => set({ navigateHandler: fn }),

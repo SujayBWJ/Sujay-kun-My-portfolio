@@ -14,7 +14,7 @@ const CATEGORY_ICON: Record<AchievementItem['category'], React.ComponentType<{ s
 };
 
 export const AchievementsSection: React.FC = () => {
-  const region = WANO_REGIONS[6];
+  const region = WANO_REGIONS[5];
   const isMobile = useScrollStore((s) => s.isMobile);
 
   return (

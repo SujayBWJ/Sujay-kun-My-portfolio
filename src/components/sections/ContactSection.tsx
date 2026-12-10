@@ -12,7 +12,7 @@ interface FormErrors {
 }
 
 export const ContactSection: React.FC = () => {
-  const region = WANO_REGIONS[8];
+  const region = WANO_REGIONS[6];
   const isMobile = useScrollStore((s) => s.isMobile);
 
   const [name, setName] = useState('');
