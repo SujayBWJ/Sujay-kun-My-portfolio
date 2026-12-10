@@ -3,7 +3,6 @@ export type RegionId =
   | 'about'
   | 'projects'
   | 'experience'
-  | 'skills'
   | 'achievements'
   | 'contact';
 
@@ -135,31 +134,11 @@ export const WANO_REGIONS: RegionConfig[] = [
     ambientIntensity: 0.8,
   },
   {
-    id: 'skills',
-    index: '05',
-    regionName: 'KIBI',
-    kanji: '希美',
-    sectionLabel: '05. KIBI / SKILLS',
-    navLabel: 'Skills',
-    worldCenter: [-24, -16],
-    panelSide: 'right',
-    cameraPosition: [-14, 10.2, -6],
-    cameraTarget: [-26, 4.5, -16],
-    fov: 43,
-    skyColor: '#E5DDD3',
-    fogColor: '#E5DDD3',
-    fogNear: 30,
-    fogFar: 108,
-    sunColor: '#FFE6CD',
-    sunIntensity: 1.75,
-    ambientIntensity: 0.76,
-  },
-  {
     id: 'achievements',
-    index: '06',
+    index: '05',
     regionName: 'RINGO',
     kanji: '鈴後',
-    sectionLabel: '06. RINGO / ACHIEVEMENTS',
+    sectionLabel: '05. RINGO / ACHIEVEMENTS',
     navLabel: 'Achievements',
     worldCenter: [24, -18],
     panelSide: 'left',
@@ -176,10 +155,10 @@ export const WANO_REGIONS: RegionConfig[] = [
   },
   {
     id: 'contact',
-    index: '07',
+    index: '06',
     regionName: 'ONIGASHIMA',
     kanji: '鬼ヶ島',
-    sectionLabel: '07. ONIGASHIMA / CONTACT',
+    sectionLabel: '06. ONIGASHIMA / CONTACT',
     navLabel: 'Contact',
     worldCenter: [2, 44],
     panelSide: 'left',

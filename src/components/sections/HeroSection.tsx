@@ -194,15 +194,7 @@ export const HeroSection: React.FC = () => {
       }
     }, section);
 
-    let active = true;
-    if (document.fonts) {
-      void document.fonts.ready.then(() => {
-        if (active) ScrollTrigger.refresh();
-      });
-    }
-
     return () => {
-      active = false;
       context.revert();
     };
   }, [prefersReducedMotion]);
@@ -223,7 +215,7 @@ export const HeroSection: React.FC = () => {
           <article ref={cardRef} className="manga-panel manga-panel--chamfer hero-card">
             <div className="hero-card__eyebrow">
               <span className="mono-label mono-label--accent">WANO // PORTFOLIO</span>
-              <span className="tech-meta">01 / 07</span>
+              <span className="tech-meta">01 / 06</span>
             </div>
             <div className="hero-card__rule" aria-hidden="true">
               <span />

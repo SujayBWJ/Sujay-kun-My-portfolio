@@ -26,8 +26,10 @@ export const AboutSection: React.FC = () => {
     >
       <SectionHeading
         sectionLabel={region.sectionLabel}
+        plainSectionLabel="02. ABOUT"
         kanji={region.kanji}
         title={PROFILE.aboutHeading}
+        plainTitle="About Me"
       />
 
       <div

@@ -5,7 +5,7 @@
 export const scrollMutable = {
   /** Normalized overall scroll progress (0..1) across all 7 Wano regions */
   progress: 0,
-  /** Current continuous segment float (0..8) */
+  /** Current continuous segment float (0..5) */
   segmentFloat: 0,
   /** 0 = flat 2D illustrated map, 1 = full 3D elevated terrain */
   terrainElevation: 0,

@@ -1,22 +1,31 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Languages } from 'lucide-react';
 
 interface SectionHeadingProps {
   sectionLabel: string;
+  plainSectionLabel?: string;
   kanji: string;
   title: string;
+  plainTitle?: string;
   subtitle?: string;
   dark?: boolean;
 }
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
   sectionLabel,
+  plainSectionLabel,
   kanji,
   title,
+  plainTitle,
   subtitle,
   dark = false,
 }) => {
+  const [plainLanguage, setPlainLanguage] = useState(false);
   const numMatch = sectionLabel.match(/^(\d{2})/);
   const sectionNum = numMatch ? numMatch[1] : '';
+  const displayedSectionLabel =
+    plainLanguage && plainSectionLabel ? plainSectionLabel : sectionLabel;
+  const displayedTitle = plainLanguage && plainTitle ? plainTitle : title;
 
   return (
     <header style={{ marginBottom: 'clamp(1.25rem, 2.5vw, 1.9rem)' }}>
@@ -57,7 +66,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
                 clipPath: 'polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%)',
               }}
             >
-              {sectionLabel}
+              {displayedSectionLabel}
             </span>
 
             <span
@@ -72,15 +81,50 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
             </span>
           </div>
 
-          {sectionNum ? (
-            <span
-              aria-hidden="true"
-              className={`manga-outline-num ${dark ? 'manga-outline-num--dark' : ''}`}
-              style={{ flexShrink: 0, marginTop: '-0.15rem' }}
-            >
-              {sectionNum}
-            </span>
-          ) : null}
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.45rem', flexShrink: 0 }}>
+            {plainTitle ? (
+              <button
+                type="button"
+                aria-label={
+                  plainLanguage
+                    ? 'Show the Wano-themed heading'
+                    : 'Translate this heading into plain English'
+                }
+                aria-pressed={plainLanguage}
+                title={plainLanguage ? 'Show themed heading' : 'Show plain-English heading'}
+                onClick={() => setPlainLanguage((current) => !current)}
+                style={{
+                  minWidth: 48,
+                  minHeight: 44,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.2rem',
+                  padding: '0.25rem 0.4rem',
+                  border: `1px solid ${dark ? 'rgba(244, 239, 230, 0.45)' : 'rgba(20, 17, 16, 0.45)'}`,
+                  background: plainLanguage ? 'var(--color-vermilion)' : 'transparent',
+                  color: plainLanguage ? '#FFFFFF' : dark ? '#F4EFE6' : 'var(--color-ink)',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.58rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.04em',
+                  cursor: 'pointer',
+                }}
+              >
+                <Languages size={13} aria-hidden="true" />
+                <span>{plainLanguage ? 'WANO' : 'EN'}</span>
+              </button>
+            ) : null}
+            {sectionNum ? (
+              <span
+                aria-hidden="true"
+                className={`manga-outline-num ${dark ? 'manga-outline-num--dark' : ''}`}
+                style={{ flexShrink: 0, marginTop: '-0.15rem' }}
+              >
+                {sectionNum}
+              </span>
+            ) : null}
+          </div>
         </div>
 
         <h2
@@ -90,7 +134,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
             marginTop: '0.5rem',
           }}
         >
-          {title}
+          {displayedTitle}
         </h2>
       </div>
 

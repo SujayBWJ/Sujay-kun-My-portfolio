@@ -14,7 +14,7 @@ const CATEGORY_ICON: Record<AchievementItem['category'], React.ComponentType<{ s
 };
 
 export const AchievementsSection: React.FC = () => {
-  const region = WANO_REGIONS[5];
+  const region = WANO_REGIONS[4];
   const isMobile = useScrollStore((s) => s.isMobile);
 
   return (
@@ -37,15 +37,20 @@ export const AchievementsSection: React.FC = () => {
         >
           <SectionHeading
             sectionLabel={region.sectionLabel}
+            plainSectionLabel="05. ACHIEVEMENTS"
             kanji={region.kanji}
             title="Northern Cemetery & Recognition"
+            plainTitle="Awards and Achievements"
             subtitle="Competition wins, campus technical awards, leadership milestones, and certifications."
           />
 
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gridTemplateColumns: isMobile
+                ? 'minmax(0, 1fr)'
+                : 'repeat(auto-fit, minmax(260px, 1fr))',
+              minWidth: 0,
               gap: '1.2rem',
             }}
           >

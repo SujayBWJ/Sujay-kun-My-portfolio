@@ -79,8 +79,10 @@ export const ExperienceSection: React.FC = () => {
         >
           <SectionHeading
             sectionLabel={region.sectionLabel}
+            plainSectionLabel="04. EXPERIENCE"
             kanji={region.kanji}
             title="Journey Through Kuri"
+            plainTitle="Work and Leadership Experience"
             subtitle="Verified engineering leadership, internships, and campus initiatives across PESCE, GDG, IEEE, and E-Cell IIT Bombay."
           />
 

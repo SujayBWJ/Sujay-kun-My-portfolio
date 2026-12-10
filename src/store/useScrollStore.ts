@@ -1,6 +1,14 @@
 import { create } from 'zustand';
 import { WANO_REGIONS, type RegionId } from '../data/regions';
 
+const initialViewportFlags =
+  typeof window === 'undefined'
+    ? { isMobile: false, prefersReducedMotion: false }
+    : {
+        isMobile: window.innerWidth < 768,
+        prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      };
+
 interface ScrollStoreState {
   activeRegionIndex: number;
   activeRegionId: RegionId;
@@ -26,8 +34,8 @@ export const useScrollStore = create<ScrollStoreState>((set, get) => ({
   activeRegionId: 'hero',
   hoveredMapRegion: null,
   aboutStageActive: false,
-  isMobile: false,
-  prefersReducedMotion: false,
+  isMobile: initialViewportFlags.isMobile,
+  prefersReducedMotion: initialViewportFlags.prefersReducedMotion,
   isTabVisible: true,
   isOpeningActive: true,
   navigateHandler: null,

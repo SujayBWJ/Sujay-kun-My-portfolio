@@ -43,6 +43,7 @@ export function useLenisScrollTrigger() {
         return { id: region.id, top, height, dwellEnd };
       });
     };
+    const onScrollTriggerRefresh = () => measureSpans();
 
     const syncScrollMetrics = (scrollY: number) => {
       const maxScroll = Math.max(
@@ -81,7 +82,7 @@ export function useLenisScrollTrigger() {
         setAboutStageActive(mapFlyProgress >= 0.66 || isMobile);
       }
 
-      // Compute continuous segmentFloat across all 9 regions
+      // Compute a continuous position between the active map regions.
       let activeIdx = 0;
       let segFloat = 0;
 
@@ -129,7 +130,7 @@ export function useLenisScrollTrigger() {
       setActiveRegionIndex(activeIdx);
     };
 
-    measureSpans();
+    ScrollTrigger.addEventListener('refresh', onScrollTriggerRefresh);
     ScrollTrigger.refresh();
     syncScrollMetrics(window.scrollY);
 
@@ -158,7 +159,7 @@ export function useLenisScrollTrigger() {
         lenis?.raf(time * 1000);
       };
       gsap.ticker.add(tickFn);
-      gsap.ticker.lagSmoothing(0);
+      gsap.ticker.lagSmoothing(500, 33);
     }
 
     const onNativeScroll = () => {
@@ -198,8 +199,8 @@ export function useLenisScrollTrigger() {
         scrollToRegion(region);
       }
     };
+
     const onResize = () => {
-      measureSpans();
       ScrollTrigger.refresh();
       syncScrollMetrics(window.scrollY);
     };
@@ -213,7 +214,6 @@ export function useLenisScrollTrigger() {
     if (document.fonts) {
       void document.fonts.ready.then(() => {
         if (!active) return;
-        measureSpans();
         ScrollTrigger.refresh();
         syncScrollMetrics(lenis?.scroll ?? window.scrollY);
       });
@@ -227,19 +227,13 @@ export function useLenisScrollTrigger() {
       scrollToRegion(id);
     });
 
-    const settleTimer = window.setTimeout(() => {
-      measureSpans();
-      ScrollTrigger.refresh();
-      syncScrollMetrics(window.scrollY);
-    }, 350);
-
     return () => {
       active = false;
-      window.clearTimeout(settleTimer);
       window.removeEventListener('scroll', onNativeScroll);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('portfolio:modal-open', onModalOpen);
       window.removeEventListener('portfolio:modal-close', onModalClose);
+      ScrollTrigger.removeEventListener('refresh', onScrollTriggerRefresh);
       registerNavigateHandler(null);
       if (tickFn) {
         gsap.ticker.remove(tickFn);

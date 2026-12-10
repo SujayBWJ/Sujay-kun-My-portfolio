@@ -12,7 +12,7 @@ interface FormErrors {
 }
 
 export const ContactSection: React.FC = () => {
-  const region = WANO_REGIONS[6];
+  const region = WANO_REGIONS[5];
   const isMobile = useScrollStore((s) => s.isMobile);
 
   const [name, setName] = useState('');
@@ -91,8 +91,10 @@ export const ContactSection: React.FC = () => {
         >
           <SectionHeading
             sectionLabel={region.sectionLabel}
+            plainSectionLabel="06. CONTACT"
             kanji={region.kanji}
             title="LET'S BUILD SOMETHING."
+            plainTitle="Contact Me"
             subtitle="Looking for a developer and builder for APIs, systems work, or ambitious products? Reach out directly."
             dark
           />
@@ -100,7 +102,10 @@ export const ContactSection: React.FC = () => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+              gridTemplateColumns: isMobile
+                ? 'minmax(0, 1fr)'
+                : 'repeat(auto-fit, minmax(230px, 1fr))',
+              minWidth: 0,
               gap: '1.35rem',
               marginTop: '1.1rem',
             }}

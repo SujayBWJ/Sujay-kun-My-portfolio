@@ -10,7 +10,6 @@ const MINIMAP_NODES: Array<{
   x: number;
   y: number;
 }> = [
-  { id: 'skills', shortLabel: 'Kibi', x: 30, y: 34 },
   { id: 'about', shortLabel: 'Flower Capital', x: 60, y: 32 },
   { id: 'achievements', shortLabel: 'Ringo', x: 92, y: 32 },
   { id: 'projects', shortLabel: 'Ebisu', x: 64, y: 50 },
@@ -478,7 +477,7 @@ export const WanoMinimap: React.FC = () => {
                 fontWeight: 700,
               }}
             >
-              {compact ? 'MAP' : <><span>{activeRegion.index}/07</span><ChevronUp size={14} /></>}
+              {compact ? 'MAP' : <><span>{activeRegion.index}/{String(WANO_REGIONS.length).padStart(2, '0')}</span><ChevronUp size={14} /></>}
             </button>
           </div>
         </div>

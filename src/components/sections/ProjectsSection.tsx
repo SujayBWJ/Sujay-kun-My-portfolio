@@ -7,147 +7,197 @@ import { WANO_REGIONS } from '../../data/regions';
 import { scrollMutable } from '../../store/scrollMutable';
 import { useScrollStore } from '../../store/useScrollStore';
 import { SectionHeading } from '../ui/SectionHeading';
+import './projects-section.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ProjectStallCard: React.FC<{ project: ProjectItem; compact?: boolean }> = ({
   project,
   compact = false,
-}) => (
-  <article
-    className="manga-panel--white"
-    style={{
-      width: compact ? '100%' : 'min(72vw, 390px)',
-      flexShrink: 0,
-      padding: '1.35rem',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'space-between',
-      borderTop: '6px solid #D8232A',
-    }}
-  >
-    <div>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '0.75rem',
-          paddingBottom: '0.75rem',
-          borderBottom: '2px solid #141110',
-          marginBottom: '1rem',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
-          <span
-            className="display-title"
-            style={{
-              color: '#D8232A',
-              fontSize: '1.55rem',
-            }}
-          >
-            {project.number}
-          </span>
-          <span className="mono-label" style={{ color: '#141110', fontSize: '0.74rem' }}>
-            // EBISU STALL
-          </span>
-        </div>
+}) => {
+  const cardRef = useRef<HTMLDivElement>(null);
 
-        {project.isPlaceholder ? (
-          <span className="placeholder-tag" style={{ whiteSpace: 'nowrap' }}>
-            Placeholder
-          </span>
-        ) : null}
-      </div>
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch' || !cardRef.current) return;
+    const bounds = cardRef.current.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+    cardRef.current.style.setProperty('--pointer-x', `${x.toFixed(3)}`);
+    cardRef.current.style.setProperty('--pointer-y', `${y.toFixed(3)}`);
+  };
 
-      <h3
-        style={{
-          margin: 0,
-          fontFamily: 'var(--font-display)',
-          fontSize: '1.2rem',
-          fontWeight: 400,
-          lineHeight: 1.18,
-          letterSpacing: '-0.015em',
-          textTransform: 'uppercase',
-          color: '#141110',
-        }}
-      >
-        {project.title}
-      </h3>
+  const resetPointer = () => {
+    cardRef.current?.style.setProperty('--pointer-x', '0');
+    cardRef.current?.style.setProperty('--pointer-y', '0');
+  };
 
-      <p
-        style={{
-          margin: '0.65rem 0 0',
-          fontSize: '0.88rem',
-          lineHeight: 1.54,
-          color: 'var(--color-ink-soft)',
-        }}
-      >
-        {project.description}
-      </p>
-
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '0.4rem',
-          marginTop: '0.95rem',
-        }}
-      >
-        {project.technologies.map((tech) => (
-          <span
-            key={tech}
-            className="tech-meta"
-            style={{
-              fontSize: '0.68rem',
-              padding: '0.24rem 0.55rem',
-              backgroundColor: '#FAF7F0',
-              border: '1.5px solid #141110',
-              color: '#141110',
-            }}
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
-    </div>
-
+  return (
     <div
+      ref={cardRef}
+      className="project-stall"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
       style={{
+        width: compact ? '100%' : 'min(72vw, 390px)',
+        flexShrink: 0,
+      }}
+    >
+    <div className="project-stall__preview" aria-hidden="true">
+      <div className="project-stall__preview-heading">
+        <span className="project-stall__preview-label">PROJECT PREVIEW</span>
+        <strong>{project.title}</strong>
+      </div>
+      <p>{project.highlight}</p>
+    </div>
+    <article
+      className="manga-panel--white project-stall__card"
+      style={{
+        width: '100%',
+        padding: '1.35rem',
         display: 'flex',
-        alignItems: 'center',
-        gap: '0.75rem',
-        marginTop: '1.45rem',
-        paddingTop: '1rem',
-        borderTop: '2px solid #141110',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        borderTop: '6px solid #D8232A',
+        position: 'relative',
       }}
     >
       <a
+        className="project-stall__repo-hit"
         href={project.githubUrl}
         target="_blank"
         rel="noreferrer"
-        className="btn-secondary"
-        style={{ padding: '0.52rem 0.95rem', fontSize: '0.78rem' }}
-      >
-        <Github size={14} />
-        <span>GITHUB</span>
-      </a>
+        aria-label={`Open ${project.title} repository on GitHub`}
+      />
+      <div>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '0.75rem',
+            paddingBottom: '0.75rem',
+            borderBottom: '2px solid #141110',
+            marginBottom: '1rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
+            <span
+              className="display-title"
+              style={{
+                color: '#D8232A',
+                fontSize: '1.55rem',
+              }}
+            >
+              {project.number}
+            </span>
+            <span className="mono-label" style={{ color: '#141110', fontSize: '0.74rem' }}>
+              // EBISU STALL
+            </span>
+          </div>
 
-      {project.liveUrl ? (
+          {project.isPlaceholder ? (
+            <span className="placeholder-tag" style={{ whiteSpace: 'nowrap' }}>
+              Placeholder
+            </span>
+          ) : null}
+        </div>
+
+        <h3
+          style={{
+            margin: 0,
+            fontFamily: 'var(--font-display)',
+            fontSize: '1.2rem',
+            fontWeight: 400,
+            lineHeight: 1.18,
+            letterSpacing: '-0.015em',
+            textTransform: 'uppercase',
+            color: '#141110',
+          }}
+        >
+          {project.title}
+        </h3>
+
+        <p
+          style={{
+            margin: '0.65rem 0 0',
+            fontSize: '0.88rem',
+            lineHeight: 1.54,
+            color: 'var(--color-ink-soft)',
+          }}
+        >
+          {project.description}
+        </p>
+
+        <div className="project-stall__signal">
+          <span className="project-stall__signal-label">BUILD NOTE</span>
+          <span>{project.problem}</span>
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '0.4rem',
+            marginTop: '0.95rem',
+          }}
+        >
+          {project.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="tech-meta"
+              style={{
+                fontSize: '0.68rem',
+                padding: '0.24rem 0.55rem',
+                backgroundColor: '#FAF7F0',
+                border: '1.5px solid #141110',
+                color: '#141110',
+              }}
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div
+        className="project-stall__actions"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.75rem',
+          marginTop: '1.45rem',
+          paddingTop: '1rem',
+          borderTop: '2px solid #141110',
+        }}
+      >
         <a
-          href={project.liveUrl}
+          href={project.githubUrl}
           target="_blank"
           rel="noreferrer"
-          className="btn-primary"
+          className="btn-secondary"
           style={{ padding: '0.52rem 0.95rem', fontSize: '0.78rem' }}
         >
-          <span>LIVE</span>
-          <ExternalLink size={13} />
+          <Github size={14} />
+          <span>GITHUB</span>
         </a>
-      ) : null}
+
+        {project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-primary"
+            style={{ padding: '0.52rem 0.95rem', fontSize: '0.78rem' }}
+          >
+            <span>LIVE</span>
+            <ExternalLink size={13} />
+          </a>
+        ) : null}
+      </div>
+    </article>
     </div>
-  </article>
-);
+  );
+};
 
 export const ProjectsSection: React.FC = () => {
   const region = WANO_REGIONS[2];
@@ -167,7 +217,7 @@ export const ProjectsSection: React.FC = () => {
 
       const getMaxShift = () => Math.max(0, track.scrollWidth - track.clientWidth);
       const getScrollDistance = () =>
-        Math.max(window.innerHeight * 1.2, getMaxShift() * 1.65);
+        Math.max(window.innerHeight, getMaxShift() * 1.35);
 
       gsap.to(track, {
         x: () => -getMaxShift(),
@@ -179,17 +229,13 @@ export const ProjectsSection: React.FC = () => {
           pin: stage,
           pinSpacing: true,
           anticipatePin: 1,
-          scrub: 1.25,
+          scrub: 0.9,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             scrollMutable.projectsProgress = self.progress;
           },
         },
       });
-
-      if (document.fonts) {
-        void document.fonts.ready.then(() => ScrollTrigger.refresh());
-      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -197,7 +243,7 @@ export const ProjectsSection: React.FC = () => {
 
   if (isMobile) {
     return (
-      <section id="region-projects" className="section-shell">
+      <section key="mobile-projects" id="region-projects" className="section-shell">
         <div className="section-inner">
           <div
             className="manga-panel"
@@ -209,9 +255,11 @@ export const ProjectsSection: React.FC = () => {
           >
             <SectionHeading
               sectionLabel={region.sectionLabel}
+              plainSectionLabel="03. PROJECTS"
               kanji={region.kanji}
               title="Selected Engineering Builds"
-              subtitle="Four focused builds: campus tooling, agent payments, Python backend work, and Insenio."
+              plainTitle="My Projects"
+              subtitle="A closer look at the systems, interfaces, and engineering decisions behind my strongest builds."
             />
           </div>
 
@@ -227,6 +275,7 @@ export const ProjectsSection: React.FC = () => {
 
   return (
     <section
+      key="desktop-projects"
       ref={sectionRef}
       id="region-projects"
       style={{
@@ -259,9 +308,11 @@ export const ProjectsSection: React.FC = () => {
           >
             <SectionHeading
               sectionLabel={region.sectionLabel}
+              plainSectionLabel="03. PROJECTS"
               kanji={region.kanji}
               title="Selected Engineering Builds"
-              subtitle="Four focused builds. Scroll horizontally through Ebisu Town stalls."
+              plainTitle="My Projects"
+              subtitle="Four focused builds. Hover for a layered read on the problem and the build."
             />
           </div>
         </div>

@@ -32,13 +32,6 @@ const MAP_REGION_ITEMS: Array<{
     pos: [3.5, 0.25, -5.5],
   },
   {
-    id: 'skills',
-    label: 'KIBI',
-    kanji: '希美',
-    roleTag: 'SKILLS',
-    pos: [-24, 0.25, -16],
-  },
-  {
     id: 'achievements',
     label: 'RINGO',
     kanji: '鈴後',

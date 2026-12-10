@@ -78,6 +78,7 @@ textarea {
 .section-inner {
   width: 100%;
   max-width: var(--container-max);
+  min-width: 0;
   margin: 0 auto;
   pointer-events: auto;
 }
@@ -373,8 +374,13 @@ textarea {
 
 @media (max-width: 767px) {
   .section-shell {
-    padding: 4.5rem 0.9rem 6.25rem;
+    padding: 3.75rem 1rem 4rem;
     min-height: auto;
+  }
+
+  .section-inner h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .contact-channels {

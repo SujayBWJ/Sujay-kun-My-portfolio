@@ -5,7 +5,6 @@ import {
   Landmark,
   Store,
   Route,
-  Flame,
   Snowflake,
   Skull,
 } from 'lucide-react';
@@ -17,7 +16,6 @@ const REGION_ICONS: Record<RegionId, React.ComponentType<{ size?: number; stroke
   about: Landmark,
   projects: Store,
   experience: Route,
-  skills: Flame,
   achievements: Snowflake,
   contact: Skull,
 };
@@ -46,7 +44,7 @@ export const BottomNav: React.FC = () => {
       inert={isOpeningActive}
       style={{
         position: 'fixed',
-        bottom: isMobile ? '0.65rem' : '1rem',
+        bottom: isMobile ? 'calc(0.65rem + env(safe-area-inset-bottom))' : '1rem',
         left: '50%',
         zIndex: 'var(--z-nav)',
         maxWidth: isMobile ? 'calc(100vw - 1.2rem)' : 'min(95vw, 1020px)',
@@ -93,6 +91,7 @@ export const BottomNav: React.FC = () => {
                 background: 'transparent',
                 cursor: 'pointer',
                 padding: isMobile ? '0.42rem 0.62rem' : '0.45rem 0.72rem',
+                minHeight: isMobile ? 44 : undefined,
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.38rem',
