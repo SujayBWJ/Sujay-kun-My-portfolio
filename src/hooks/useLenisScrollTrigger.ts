@@ -154,6 +154,10 @@ export function useLenisScrollTrigger() {
         touchMultiplier: 1.4,
       });
 
+      if (document.body.dataset.scrollLocked === 'true') {
+        lenis.stop();
+      }
+
       lenis.on('scroll', (e: { scroll: number }) => {
         ScrollTrigger.update();
         syncScrollMetrics(e.scroll);
@@ -173,6 +177,8 @@ export function useLenisScrollTrigger() {
       }
     };
 
+    const onModalOpen = () => lenis?.stop();
+    const onModalClose = () => lenis?.start();
     const onResize = () => {
       measureSpans();
       ScrollTrigger.refresh();
@@ -181,6 +187,8 @@ export function useLenisScrollTrigger() {
 
     window.addEventListener('scroll', onNativeScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('portfolio:modal-open', onModalOpen);
+    window.addEventListener('portfolio:modal-close', onModalClose);
 
     registerNavigateHandler((id: RegionId) => {
       const targetEl = document.getElementById(`region-${id}`);
@@ -213,6 +221,8 @@ export function useLenisScrollTrigger() {
       window.clearTimeout(settleTimer);
       window.removeEventListener('scroll', onNativeScroll);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('portfolio:modal-open', onModalOpen);
+      window.removeEventListener('portfolio:modal-close', onModalClose);
       registerNavigateHandler(null);
       if (tickFn) {
         gsap.ticker.remove(tickFn);

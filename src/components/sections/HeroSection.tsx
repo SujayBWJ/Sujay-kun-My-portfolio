@@ -1,7 +1,12 @@
-import React from 'react';
-import { ArrowDown, ArrowUpRight, Compass } from 'lucide-react';
+import React, { Suspense, lazy, useCallback, useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Compass, ScrollText } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { useScrollStore } from '../../store/useScrollStore';
+import './bounty-entry.css';
+
+const BountyPosterReveal = lazy(() =>
+  import('./BountyPosterReveal').then((module) => ({ default: module.BountyPosterReveal }))
+);
 
 /**
  * Compact Straw-Hat Luffy Wano graphic badge for the Hero Map Overview panel.
@@ -34,6 +39,9 @@ const LuffyEmblem: React.FC = () => (
 export const HeroSection: React.FC = () => {
   const navigateToRegion = useScrollStore((s) => s.navigateToRegion);
   const isMobile = useScrollStore((s) => s.isMobile);
+  const [isBountyOpen, setIsBountyOpen] = useState(false);
+  const bountyTriggerRef = useRef<HTMLButtonElement>(null);
+  const closeBountyPoster = useCallback(() => setIsBountyOpen(false), []);
 
   return (
     <section
@@ -176,8 +184,10 @@ export const HeroSection: React.FC = () => {
           <p
             style={{
               margin: '0.4rem 0 0',
-              fontSize: '0.89rem',
-              lineHeight: 1.56,
+              fontFamily: 'var(--font-condensed)',
+              fontSize: '0.98rem',
+              fontWeight: 500,
+              lineHeight: 1.55,
               color: 'var(--color-ink-soft)',
             }}
           >
@@ -232,6 +242,21 @@ export const HeroSection: React.FC = () => {
           </div>
 
           <button
+            ref={bountyTriggerRef}
+            type="button"
+            className="bounty-entry"
+            aria-haspopup="dialog"
+            aria-expanded={isBountyOpen}
+            onClick={() => setIsBountyOpen(true)}
+          >
+            <span className="bounty-entry__seal" aria-hidden="true">
+              <ScrollText size={15} strokeWidth={1.8} />
+            </span>
+            <span>REVEAL MY BOUNTY</span>
+            <span className="bounty-entry__mark" aria-hidden="true">W</span>
+          </button>
+
+          <button
             type="button"
             onClick={() => navigateToRegion('about')}
             style={{
@@ -270,6 +295,12 @@ export const HeroSection: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {isBountyOpen ? (
+        <Suspense fallback={null}>
+          <BountyPosterReveal onClose={closeBountyPoster} />
+        </Suspense>
+      ) : null}
     </section>
   );
 };

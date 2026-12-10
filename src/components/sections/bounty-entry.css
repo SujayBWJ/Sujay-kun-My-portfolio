@@ -1,0 +1,54 @@
+.bounty-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 42px;
+  margin-top: 0.8rem;
+  padding: 0.38rem 0.7rem 0.38rem 0.45rem;
+  border: 1px dashed rgba(20, 17, 16, 0.68);
+  background: rgba(229, 190, 109, 0.2);
+  color: #141110;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.bounty-entry:hover {
+  transform: translateY(-1px);
+  background: rgba(229, 190, 109, 0.34);
+  box-shadow: 2px 2px 0 #141110;
+}
+
+.bounty-entry:active {
+  transform: translateY(1px);
+}
+
+.bounty-entry:focus-visible {
+  outline: 3px solid var(--color-vermilion);
+  outline-offset: 3px;
+}
+
+.bounty-entry__seal {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  flex: 0 0 auto;
+  background: var(--color-vermilion);
+  color: var(--color-surface);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 78% 100%, 0 100%);
+}
+
+.bounty-entry__mark {
+  padding-left: 0.4rem;
+  border-left: 1px solid rgba(20, 17, 16, 0.3);
+  color: var(--color-vermilion);
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
