@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-import loadingVideoUrl from '../../../resources/loading animation.mp4';
-
-const VIDEO_SRC = loadingVideoUrl;
+const VIDEO_SRC = '/loading-animation.mp4';
 
 export const SplashScreen: React.FC = () => {
   const [visible, setVisible] = useState(true);
